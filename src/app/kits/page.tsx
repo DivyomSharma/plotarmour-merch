@@ -21,7 +21,7 @@ export default function KitsPage() {
     <WorkspaceShell
       eyebrow="Curated merchandise kits"
       title="Start with a real use case, then tailor the quote."
-      description="Each kit is a planning starting point. Contents and placeholder indicative budgets are confirmed only in your quote."
+      description="Explore the kit contents and branding options, then request a quote for your group."
       titleClassName="leading-[0.98] tracking-[-0.06em]"
     >
       <main className="mx-auto max-w-7xl px-4 py-12 md:px-6 lg:py-16">

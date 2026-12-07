@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { MagneticButton } from "@/components/magnetic-button";
-import { ProductIndicativePrice } from "@/components/product-indicative-price";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import {
   catalogCategories,
@@ -85,16 +84,12 @@ function ProductCard({ product }: { product: CatalogProduct }) {
           ) : null}
         </div>
 
-        <div className="mt-6">
-          <ProductIndicativePrice product={product} />
-        </div>
-
         <div className="mt-6 flex flex-wrap gap-3">
           <MagneticButton
-            href="/order"
+            href={`/order?kit=${encodeURIComponent(product.name)}`}
             className="min-w-[160px] justify-center"
           >
-            Order Now
+            Get a quote
           </MagneticButton>
           <Link
             href={`/products/${product.slug}`}

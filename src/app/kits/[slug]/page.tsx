@@ -1,10 +1,11 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { KitBudgetTool } from "@/components/kit-budget-tool";
+import { MagneticButton } from "@/components/magnetic-button";
 import { KitImage } from "@/components/kit-image";
 import { WorkspaceShell } from "@/components/workspace-shell";
 import { getKitBySlug, kits } from "@/lib/kits";
+import { buildWhatsAppLink } from "@/lib/contact";
 
 export const dynamicParams = false;
 
@@ -70,20 +71,6 @@ export default async function KitDetailPage({
           </section>
           <div className="space-y-6">
             <section className="surface-card rounded-[30px] p-5 md:p-7">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-text">
-                Indicative planning range
-              </p>
-              <p className="mt-3 font-display text-3xl font-semibold tracking-[-0.05em] text-foreground">
-                ₹{kit.indicativePerHeadBudget.min.toLocaleString("en-IN")}–₹
-                {kit.indicativePerHeadBudget.max.toLocaleString("en-IN")}{" "}
-                <span className="text-base text-text-soft">per head</span>
-              </p>
-              <p className="mt-3 text-sm leading-6 text-text-soft">
-                Indicative per head only. Final products, customisation, GST,
-                and delivery are confirmed in quote.
-              </p>
-            </section>
-            <section className="surface-card rounded-[30px] p-5 md:p-7">
               <h2 className="font-display text-2xl font-semibold tracking-[-0.05em] text-foreground">
                 Customisation
               </h2>
@@ -104,7 +91,25 @@ export default async function KitDetailPage({
                 {kit.leadTimeBand}
               </p>
             </section>
-            <KitBudgetTool kit={kit} />
+            <section className="surface-card rounded-[30px] p-5 md:p-7">
+              <h2 className="font-display text-2xl font-semibold tracking-[-0.05em] text-foreground">
+                Request a kit quote
+              </h2>
+              <p className="mt-3 text-sm leading-6 text-text-soft">
+                Share your headcount, branding and delivery date. We can tailor the contents to your brief.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <MagneticButton href={`/order?kit=${encodeURIComponent(kit.name)}`}>
+                  Get a quote
+                </MagneticButton>
+                <a
+                  href={buildWhatsAppLink(`Hi PlotArmour Merch, I would like a quote for the ${kit.name}.`)}
+                  className="inline-flex min-h-12 items-center justify-center rounded-full border border-[color:var(--border-strong)] px-5 py-3 text-sm font-semibold text-foreground transition-colors hover:border-accent hover:bg-accent/8"
+                >
+                  WhatsApp us
+                </a>
+              </div>
+            </section>
           </div>
         </div>
         <Link

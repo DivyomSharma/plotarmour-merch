@@ -1,5 +1,8 @@
+import { MerchLanding } from "@/components/merch-landing";
+import { MERCH_EMAIL } from "@/lib/contact";
+import { OrderFaq } from "@/components/order-faq";
+
 const siteUrl = "https://merch.plotarmour.in";
-const merchEmail = "merch@plotarmour.in";
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -10,14 +13,14 @@ const structuredData = {
       name: "PlotArmour Merch",
       url: siteUrl,
       logo: `${siteUrl}/brand/plotarmour-logo-white.png`,
-      email: merchEmail,
+      email: MERCH_EMAIL,
       description:
         "Bulk merch, swag kits, and corporate gifting for colleges, schools, startups, and corporate teams across India.",
       contactPoint: [
         {
           "@type": "ContactPoint",
           contactType: "sales",
-          email: merchEmail,
+          email: MERCH_EMAIL,
           availableLanguage: ["en", "hi"],
           url: siteUrl,
         },
@@ -71,9 +74,6 @@ const structuredData = {
     },
   ],
 };
-
-import { MerchLanding } from "@/components/merch-landing";
-import { OrderFaq } from "@/components/order-faq";
 
 export default function Home() {
   return (

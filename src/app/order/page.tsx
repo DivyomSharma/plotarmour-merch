@@ -21,13 +21,23 @@ export default async function OrderPage({
     return String(Number.parseInt(trimmed, 10));
   };
 
+  const defaultHeadcount = sanitiseNumber(headcount);
+  const defaultBudget = sanitiseNumber(budget);
+
   return (
     <WorkspaceShell
       eyebrow="Request a quote"
-      title="Tell us what you need. We will quote it properly."
-      description="Send a short enquiry with the product or kit, the quantity and the date you need it by. We review it and reply with a quote. Nothing is charged on this page."
+      title="Get a quote for bulk merch"
+      description="Send a short enquiry with the product or kit, quantity, delivery date and pincode. We review it and reply with a quote. Nothing is charged on this page."
     >
-      <main className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:py-16">
+      <main className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:px-6 lg:grid-cols-[1.2fr_0.8fr] lg:py-16">
+        <LeadForm
+          defaultProduct={defaultProduct}
+          defaultHeadcount={defaultHeadcount}
+          defaultBudget={defaultBudget}
+          key={JSON.stringify([defaultProduct, defaultHeadcount, defaultBudget])}
+        />
+
         <section className="space-y-6">
           <div className="surface-card rounded-[30px] p-6">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-text-soft">
@@ -47,12 +57,6 @@ export default async function OrderPage({
 
           <OrderFaq />
         </section>
-
-        <LeadForm
-          defaultProduct={defaultProduct}
-          defaultHeadcount={sanitiseNumber(headcount)}
-          defaultBudget={sanitiseNumber(budget)}
-        />
       </main>
     </WorkspaceShell>
   );

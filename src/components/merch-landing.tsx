@@ -22,7 +22,7 @@ const stats = [
   { label: "Live Styles", value: "21 SKUs" },
   { label: "MOQ", value: "10 pcs" },
   { label: "Fabric Range", value: "180-430 GSM" },
-  { label: "Quote Flow", value: "Within 24 hours" },
+  { label: "Quote response", value: "Within 24 hours" },
 ];
 
 const audiences = [
@@ -101,6 +101,15 @@ const packages = [
     detail:
       "Best for national rollouts, large employee programs, and multi-location dispatch planning.",
   },
+];
+
+const customApparel = [
+  { name: "Printed event tee", detail: "Standard cotton tee with one front print." },
+  { name: "Branded pullover hoodie", detail: "Fleece hoodie with one small chest print." },
+  { name: "Logo zip-up jacket", detail: "Standard full-zip jacket with one small chest logo." },
+  { name: "Custom varsity jacket", detail: "Two-tone snap-front jacket with one standard chest logo." },
+  { name: "Branded puffer jacket", detail: "Standard quilted jacket with one small chest logo." },
+  { name: "Custom streetwear set", detail: "Matching zip jacket and cargo trousers with one jacket print. Fabric and wash to be confirmed." },
 ];
 
 const trustMarks = [
@@ -241,8 +250,8 @@ function PackageCard({
       </h3>
       <p className="mt-4 text-sm leading-7 text-text-soft">{detail}</p>
       <div className="mt-8">
-        <MagneticButton href="/order" className="w-full justify-center" invert>
-          Order Now
+        <MagneticButton href={`/order?kit=${encodeURIComponent(name)}`} className="w-full justify-center" invert>
+          Get a quote
         </MagneticButton>
       </div>
     </div>
@@ -295,23 +304,23 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
               Process
             </a>
             <a
-              href="#proof"
+              href="#custom-apparel"
               className="transition-colors hover:text-foreground"
             >
-              Proof
+              Custom apparel
             </a>
             <a
               href="/order"
               className="transition-colors hover:text-foreground"
             >
-              Order Now
+              Get a quote
             </a>
           </nav>
 
           <div className="flex items-center gap-3">
             <ThemeToggle />
             <MagneticButton href="/order" className="hidden md:inline-flex">
-              Order Now
+              Get a quote
             </MagneticButton>
           </div>
         </div>
@@ -351,7 +360,7 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
               </p>
 
               <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-                <MagneticButton href="/order">Order Now</MagneticButton>
+                <MagneticButton href="/order">Get a quote</MagneticButton>
                 <MagneticButton href="#products" invert>
                   Browse catalogue
                 </MagneticButton>
@@ -428,9 +437,8 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
                 </div>
                 <p className="max-w-xl text-base leading-8 text-text-soft">
                   Browse the base styles with fabric, GSM and colour options,
-                  then ask for a quote on the one that fits. Prices shown are
-                  indicative blank-garment prices; your quote confirms the
-                  final numbers.
+                  then request a quote with your quantity, branding and
+                  delivery details.
                 </p>
               </div>
             </ScrollReveal>
@@ -450,9 +458,8 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
                 Come with a budget. We build the whole package.
               </h2>
               <p className="mt-5 max-w-2xl text-base leading-8 text-text-soft">
-                Start from a curated kit or tell us your per-head budget, for
-                example ₹500 per employee or ₹1,500 per attendee. Contents are
-                indicative and quoted per order.
+                Start from a curated kit or tell us your headcount and what
+                you want included. We can tailor the contents, branding and packaging.
               </p>
             </ScrollReveal>
 
@@ -520,35 +527,31 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
         </section>
 
         <section
-          id="proof"
+          id="custom-apparel"
+          aria-labelledby="custom-apparel-heading"
           className="section-shell border-b fine-rule px-4 py-16 md:px-6 md:py-24"
         >
           <div className="mx-auto max-w-7xl">
             <ScrollReveal>
-              <SectionEyebrow>Proof</SectionEyebrow>
-              <div className="mt-6 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-                <h2 className="max-w-3xl font-display text-[2.4rem] font-semibold leading-[0.98] tracking-[-0.06em] text-foreground md:text-[4rem]">
-                  Signals of trust should feel structured, not noisy.
-                </h2>
-                <p className="max-w-xl text-base leading-8 text-text-soft">
-                  Client names and photographed completed orders will appear
-                  here once approved for publication.
-                </p>
-              </div>
+              <SectionEyebrow>Made to order</SectionEyebrow>
+              <h2 id="custom-apparel-heading" className="mt-6 max-w-3xl font-display text-[2.4rem] font-semibold leading-[0.98] tracking-[-0.06em] text-foreground md:text-[4rem]">
+                Custom apparel beyond the catalogue
+              </h2>
+              <p className="mt-5 max-w-2xl text-base leading-8 text-text-soft">
+                Ask about branded teamwear, batchwear or a custom apparel run. Tell us the quantity, fabric, artwork and delivery date so we can confirm what we can make.
+              </p>
             </ScrollReveal>
-
-            <div className="mt-10 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-              {[
-                "Campus programs",
-                "Onboarding kits",
-                "Event merchandise",
-                "Corporate gifting",
-              ].map((mark, index) => (
-                <ScrollReveal key={mark} delay={index * 0.04}>
-                  <div className="surface-card rounded-full px-5 py-4 text-center text-sm text-text-soft">
-                    {mark}
-                  </div>
-                </ScrollReveal>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {customApparel.map(({ name, detail }) => (
+                <article key={name} className="surface-card flex flex-col rounded-[28px] p-6">
+                  <h3 className="font-display text-xl font-semibold text-foreground">{name}</h3>
+                  <p className="mt-3 flex-1 text-sm leading-7 text-text-soft">{detail}</p>
+                  <Link className="mt-5 text-sm font-semibold text-foreground underline underline-offset-4"
+                    href={`/order?kit=${encodeURIComponent(name)}`}
+                    aria-label={`Get a quote for ${name}`}>
+                    Get a quote
+                  </Link>
+                </article>
               ))}
             </div>
           </div>
@@ -566,8 +569,8 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
                   </h2>
                 </div>
                 <p className="max-w-xl text-base leading-8 text-text-soft">
-                  No pricing here by design. The ranges simply help you see
-                  where your requirement sits before you send an enquiry.
+                  Choose the order size that matches your brief, or share your
+                  exact quantity when you request a quote.
                 </p>
               </div>
             </ScrollReveal>
@@ -601,7 +604,7 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
                 you have approved it.
               </p>
               <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                <MagneticButton href="/order">Order Now</MagneticButton>
+                <MagneticButton href="/order">Get a quote</MagneticButton>
                 <MagneticButton
                   href={quickWhatsAppLink}
                   target="_blank"

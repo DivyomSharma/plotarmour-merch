@@ -13,7 +13,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const { slug } = await params;
   const product = catalogProducts.find((candidate) => candidate.slug === slug);
   const title = product?.name ?? "Bulk merchandise product";
-  const detail = product ? `${product.material} · ${product.gsm} · MOQ 10 pieces` : "Product facts and an indicative estimate for your brief.";
+  const detail = product ? `${product.material} · ${product.gsm} · MOQ 10 pieces` : "Product specs and branding options.";
 
   return new ImageResponse(
     <div style={{ display: "flex", width: "100%", height: "100%", padding: 64, background: "#0b0b0d", color: "#f4f0e8", flexDirection: "column", justifyContent: "space-between" }}>
@@ -22,7 +22,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         <div style={{ display: "flex", fontSize: 86, lineHeight: 0.95, fontWeight: 700, letterSpacing: "-0.06em" }}>{title}</div>
         <div style={{ display: "flex", marginTop: 28, fontSize: 30, lineHeight: 1.35, color: "rgba(244,240,232,0.72)" }}>{detail}</div>
       </div>
-      <div style={{ display: "flex", fontSize: 24, color: "rgba(244,240,232,0.72)" }}>Indicative blank-garment price, ex-GST · Final price confirmed in quote</div>
+      <div style={{ display: "flex", fontSize: 24, color: "rgba(244,240,232,0.72)" }}>Get a quote for your quantity and branding</div>
     </div>,
     size,
   );
