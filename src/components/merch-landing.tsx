@@ -22,7 +22,7 @@ const stats = [
   { label: "Live Styles", value: "21 SKUs" },
   { label: "MOQ", value: "10 pcs" },
   { label: "Fabric Range", value: "180-430 GSM" },
-  { label: "Quote Flow", value: "Within 24 hours" },
+  { label: "Quote response", value: "Within 24 hours" },
 ];
 
 const audiences = [
@@ -241,8 +241,8 @@ function PackageCard({
       </h3>
       <p className="mt-4 text-sm leading-7 text-text-soft">{detail}</p>
       <div className="mt-8">
-        <MagneticButton href="/order" className="w-full justify-center" invert>
-          Order Now
+        <MagneticButton href={`/order?kit=${encodeURIComponent(name)}`} className="w-full justify-center" invert>
+          Get a quote
         </MagneticButton>
       </div>
     </div>
@@ -304,14 +304,14 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
               href="/order"
               className="transition-colors hover:text-foreground"
             >
-              Order Now
+              Get a quote
             </a>
           </nav>
 
           <div className="flex items-center gap-3">
             <ThemeToggle />
             <MagneticButton href="/order" className="hidden md:inline-flex">
-              Order Now
+              Get a quote
             </MagneticButton>
           </div>
         </div>
@@ -351,7 +351,7 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
               </p>
 
               <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-                <MagneticButton href="/order">Order Now</MagneticButton>
+                <MagneticButton href="/order">Get a quote</MagneticButton>
                 <MagneticButton href="#products" invert>
                   Browse catalogue
                 </MagneticButton>
@@ -601,7 +601,7 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
                 you have approved it.
               </p>
               <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-                <MagneticButton href="/order">Order Now</MagneticButton>
+                <MagneticButton href="/order">Get a quote</MagneticButton>
                 <MagneticButton
                   href={quickWhatsAppLink}
                   target="_blank"

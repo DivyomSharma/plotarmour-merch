@@ -127,7 +127,7 @@ export function KitBudgetTool({ kit }: { kit: Kit }) {
         href={orderHref}
         className="mt-5 inline-flex min-h-11 items-center rounded-full border border-accent bg-accent px-5 text-sm font-semibold text-white transition-colors hover:bg-accent-strong"
       >
-        Request quote
+        Get a kit quote
       </Link>
     </section>
   );

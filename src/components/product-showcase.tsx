@@ -91,10 +91,10 @@ function ProductCard({ product }: { product: CatalogProduct }) {
 
         <div className="mt-6 flex flex-wrap gap-3">
           <MagneticButton
-            href="/order"
+            href={`/order?kit=${encodeURIComponent(product.name)}`}
             className="min-w-[160px] justify-center"
           >
-            Order Now
+            Get a quote
           </MagneticButton>
           <Link
             href={`/products/${product.slug}`}

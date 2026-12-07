@@ -191,7 +191,7 @@ export default async function ProductDetailPage({
           <section className="surface-card rounded-[30px] p-5 md:p-7">
             <ProductIndicativePrice product={product} />
             <div className="mt-6 flex flex-wrap gap-3">
-              <MagneticButton href={quoteHref}>Request quote</MagneticButton>
+              <MagneticButton href={quoteHref}>Get a quote</MagneticButton>
               <a
                 href={whatsappHref}
                 className="inline-flex min-h-12 items-center justify-center rounded-full border border-[color:var(--border-strong)] px-5 py-3 text-sm font-semibold tracking-[0.01em] text-foreground transition-colors hover:border-accent hover:bg-accent/8 md:px-6"

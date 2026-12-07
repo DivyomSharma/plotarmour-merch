@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useRef, useState } from "react";
-import { buildWhatsAppLink } from "@/lib/contact";
+import { buildMerchEmailLink, buildWhatsAppLink } from "@/lib/contact";
 import {
   type LeadValidationField,
   validateLead,
@@ -22,7 +22,7 @@ type LeadFormState = {
   wantsSampleKit: boolean;
 };
 type FieldName = LeadValidationField;
-type SubmissionState = "idle" | "sent" | "saved" | "blocked" | "copied";
+type SubmissionState = "idle" | "opened" | "saved" | "blocked" | "copied";
 
 const initialState: LeadFormState = {
   name: "",
@@ -45,6 +45,24 @@ const labelClass =
 
 function line(label: string, value: string | boolean) {
   return `${label}: ${typeof value === "boolean" ? (value ? "Yes" : "No") : value.trim() || "Not provided"}`;
+}
+
+function quoteLines(form: LeadFormState) {
+  return [
+    "PlotArmour Merch quote request",
+    line("Name", form.name),
+    line("Phone", form.phone),
+    line("Organization", form.organization),
+    line("Product or kit", form.selectedProduct),
+    line("Expected quantity", form.expectedQuantity),
+    line("Needed-by date", form.deliveryDate),
+    line("Delivery city / pincode", form.deliveryLocation),
+    line("Budget per unit (INR)", form.budgetPerUnit),
+    line("Decoration", form.decoration),
+    line("Sample requested", form.wantsSampleKit),
+    line("Customisation request", form.customizationRequest),
+    line("Remarks", form.remarks),
+  ];
 }
 
 export function LeadForm({
@@ -79,6 +97,7 @@ export function LeadForm({
     if (key in errors)
       setErrors((current) => ({ ...current, [key]: undefined }));
     setSubmission("idle");
+    setMessage("");
     setReference(null);
   };
   const focusField = (field: FieldName) =>
@@ -116,21 +135,7 @@ export function LeadForm({
       return;
     }
     const { expectedQuantity: quantity, phone } = validation.value;
-    const enquiryLines = [
-      "PlotArmour Merch quote request",
-      line("Name", formState.name),
-      line("Phone", phone),
-      line("Organization", formState.organization),
-      line("Product or kit", formState.selectedProduct),
-      line("Expected quantity", String(quantity)),
-      line("Delivery date", formState.deliveryDate),
-      line("Delivery location", formState.deliveryLocation),
-      line("Budget per unit (INR)", formState.budgetPerUnit),
-      line("Decoration", formState.decoration),
-      line("Sample requested", formState.wantsSampleKit),
-      line("Customisation request", formState.customizationRequest),
-      line("Remarks", formState.remarks),
-    ];
+    const enquiryLines = quoteLines({ ...formState, phone, expectedQuantity: String(quantity) });
     const initialEnquiry = enquiryLines.join("\n");
     setMessage(initialEnquiry);
 
@@ -188,7 +193,7 @@ export function LeadForm({
     setReference(publicId);
     if (popup) {
       popup.location.href = buildWhatsAppLink(enquiry);
-      setSubmission(publicId ? "saved" : "sent");
+      setSubmission(publicId ? "saved" : "opened");
     } else {
       setSubmission("blocked");
     }
@@ -217,9 +222,7 @@ export function LeadForm({
             Request a quote
           </p>
           <p className="mt-2 max-w-sm text-sm leading-6 text-text-soft">
-            {submission === "saved"
-              ? "Your request has been saved and opens as a pre-filled WhatsApp message."
-              : "Your details open as a pre-filled WhatsApp message so we can reply to you there."}
+            Open a WhatsApp draft with your details and tap Send. No payment or order is placed here.
           </p>
         </div>
         <span className="rounded-full border border-[color:var(--border-strong)] px-3 py-1 text-[11px] font-semibold tracking-[0.08em] text-text-soft">
@@ -270,7 +273,7 @@ export function LeadForm({
           {fieldError("organization")}
         </label>
         <label className="block">
-          <span className={labelClass}>Selected product</span>
+          <span className={labelClass}>Product or kit</span>
           <input
             data-field="selectedProduct"
             aria-invalid={Boolean(errors.selectedProduct)}
@@ -297,12 +300,34 @@ export function LeadForm({
         />
         {fieldError("expectedQuantity")}
       </label>
+      <div className="grid gap-4 md:grid-cols-2">
+        <label className="block">
+          <span className={labelClass}>Needed-by date (optional)</span>
+          <input
+            type="date"
+            value={formState.deliveryDate}
+            onChange={(event) => update("deliveryDate", event.target.value)}
+            className={inputClass}
+          />
+        </label>
+        <label className="block">
+          <span className={labelClass}>Delivery city / pincode (optional)</span>
+          <input
+            value={formState.deliveryLocation}
+            onChange={(event) =>
+              update("deliveryLocation", event.target.value)
+            }
+            placeholder="e.g. Noida 201301"
+            className={inputClass}
+          />
+        </label>
+      </div>
       <label className="block">
         <span className={labelClass}>Remarks</span>
         <textarea
           value={formState.remarks}
           onChange={(event) => update("remarks", event.target.value)}
-          placeholder="Deadline, city split, event date, or anything else that affects the quote."
+          placeholder="Size breakdown, delivery to multiple cities, or anything else we should know."
           rows={3}
           className={inputClass}
         />
@@ -324,26 +349,6 @@ export function LeadForm({
           Add more detail for a sharper quote (optional)
         </summary>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <label className="block">
-            <span className={labelClass}>Needed-by (in-hands) date</span>
-            <input
-              type="date"
-              value={formState.deliveryDate}
-              onChange={(event) => update("deliveryDate", event.target.value)}
-              className={inputClass}
-            />
-          </label>
-          <label className="block">
-            <span className={labelClass}>Delivery city / pincode</span>
-            <input
-              value={formState.deliveryLocation}
-              onChange={(event) =>
-                update("deliveryLocation", event.target.value)
-              }
-              placeholder="Pune 411001"
-              className={inputClass}
-            />
-          </label>
           <label className="block">
             <span className={labelClass}>Budget per unit (INR)</span>
             <input
@@ -402,20 +407,27 @@ export function LeadForm({
         aria-busy={isSubmitting}
         className="flex min-h-13 w-full items-center justify-center rounded-full border border-accent bg-accent px-5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-accent-strong disabled:cursor-wait disabled:opacity-60"
       >
-        {isSubmitting ? "Sending..." : "Open WhatsApp quote request"}
+        {isSubmitting ? "Preparing…" : "Continue to WhatsApp"}
       </button>
       <div aria-live="polite" className="text-xs leading-5 text-text-soft">
-        {submission === "sent" ? (
-          "A pre-filled WhatsApp message has opened. Send it to share your request; nothing is saved on this site."
+        {submission === "opened" ? (
+          "Tap Send in WhatsApp to share your quote request."
         ) : submission === "saved" ? (
-          <>Saved. Your reference is {reference}. WhatsApp is opening so we can reply to you.</>
+          <>Saved. Your reference is {reference}. Tap Send in WhatsApp to continue the conversation.</>
         ) : submission === "blocked" ? (
           <>
             <p>
               {reference ? `Saved. Your reference is ${reference}. ` : ""}
-              WhatsApp could not be opened. Copy the details and paste them into
-              WhatsApp to send your request.
+              WhatsApp did not open automatically. Open the message manually, email your details or copy them.
             </p>
+            <a
+              href={buildWhatsAppLink(message)}
+              target="_blank"
+              rel="noreferrer"
+              className="mr-4 mt-2 inline-block font-semibold text-foreground underline underline-offset-4"
+            >
+              Open WhatsApp
+            </a>
             <button
               type="button"
               onClick={copyDetails}
@@ -427,11 +439,17 @@ export function LeadForm({
         ) : submission === "copied" ? (
           reference
             ? `Details copied. Your reference is ${reference}. Paste them into WhatsApp to send your request.`
-            : "Details copied. Paste them into WhatsApp to send your request; nothing is saved on this site."
+            : "Details copied. Paste them into WhatsApp or an email to share your request."
         ) : (
-          "This request is sent via WhatsApp. Quotation, approvals, payments, and production are confirmed separately."
+          "Quotation, approvals, payments and production are confirmed separately."
         )}
       </div>
+      <a
+        href={buildMerchEmailLink(message || quoteLines(formState).join("\n"))}
+        className="inline-block text-sm font-semibold text-foreground underline underline-offset-4"
+      >
+        Prefer email? Email us for a quote
+      </a>
     </form>
   );
 }

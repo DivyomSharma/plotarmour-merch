@@ -44,7 +44,7 @@ export function WorkspaceShell({
               href="/order"
               className="rounded-full border border-accent bg-accent px-4 py-2 font-semibold text-white"
             >
-              Order Now
+              Get a quote
             </Link>
             {eyebrow === "Owner dashboard" ? (
               <Link
