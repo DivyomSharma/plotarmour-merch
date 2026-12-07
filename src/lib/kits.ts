@@ -39,7 +39,7 @@ export const kits: Kit[] = [
       "Packaging inserts",
       "Size assortment",
     ],
-    coverImage: "/media/kits/employee-welcome.webp",
+    coverImage: "/media/catalogue-studio/employee-welcome.webp",
   },
   {
     slug: "startup-swag",
@@ -61,7 +61,7 @@ export const kits: Kit[] = [
       "Sticker artwork",
       "Colour matching",
     ],
-    coverImage: "/media/kits/startup-swag.webp",
+    coverImage: "/media/catalogue-studio/startup-swag.webp",
   },
   {
     slug: "college-fest",
@@ -83,7 +83,7 @@ export const kits: Kit[] = [
       "Volunteer identifiers",
       "Size matrices",
     ],
-    coverImage: "/media/kits/college-fest.webp",
+    coverImage: "/media/catalogue-studio/college-fest.webp",
   },
   {
     slug: "conference",
@@ -109,7 +109,7 @@ export const kits: Kit[] = [
       "Agenda inserts",
       "Packed-by-session bundles",
     ],
-    coverImage: "/media/kits/conference.webp",
+    coverImage: "/media/catalogue-studio/conference.webp",
   },
   {
     slug: "executive-gift",
@@ -135,7 +135,7 @@ export const kits: Kit[] = [
       "Gift-box branding",
       "Delivery splits",
     ],
-    coverImage: "/media/kits/executive-gift.webp",
+    coverImage: "/media/catalogue-studio/executive-gift.webp",
   },
 ];
 

@@ -14,10 +14,10 @@ import {
 function ProductCard({ product }: { product: CatalogProduct }) {
   return (
     <article className="surface-card group flex h-full flex-col overflow-hidden rounded-[30px]">
-      <div className="relative aspect-[4/4.5] overflow-hidden bg-surface">
+      <div className="relative aspect-square overflow-hidden bg-surface">
         <Image
           src={product.image}
-          alt={product.name}
+          alt={`${product.name}, illustrative studio image`}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
           className="object-cover transition-transform duration-700 group-hover:scale-[1.035]"

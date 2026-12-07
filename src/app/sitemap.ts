@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/") },
     { url: url("/kits") },
     ...kits.map((kit) => ({ url: url(`/kits/${kit.slug}`), images: [url(kit.coverImage)] })),
-    ...catalogProducts.map((product) => ({ url: url(`/products/${product.slug}`) })),
+    ...catalogProducts.map((product) => ({ url: url(`/products/${product.slug}`), images: [url(product.image)] })),
     { url: url("/guides") },
     ...merchGuides.map((guide) => ({
       url: url(`/guides/${guide.slug}`),

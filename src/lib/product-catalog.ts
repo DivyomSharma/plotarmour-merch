@@ -31,7 +31,7 @@ export const catalogProducts: CatalogProduct[] = [
     sizes: ["XS", "S", "M", "L", "XL", "XXL"],
     material: "88% Cotton, 12% Polyester",
     gsm: "240",
-    image: "https://www.bulkplaintshirt.com/catalog/images/acidwash-oversize/m.webp",
+    image: "/media/catalogue-studio/acidwash-oversize.webp",
   },
   {
     slug: "biowash-round-neck",
@@ -44,7 +44,7 @@ export const catalogProducts: CatalogProduct[] = [
     sizes: ["36", "38", "40", "42", "44", "46"],
     material: "100% Cotton",
     gsm: "180",
-    image: "https://www.bulkplaintshirt.com/catalog/images/biowash-round-neck/m.webp",
+    image: "/media/catalogue-studio/biowash-round-neck.webp",
   },
   {
     slug: "boxy-fit",
@@ -57,7 +57,7 @@ export const catalogProducts: CatalogProduct[] = [
     sizes: ["XS", "S", "M", "L", "XL", "XXL"],
     material: "100% Cotton",
     gsm: "180",
-    image: "https://www.bulkplaintshirt.com/catalog/images/boxy-fit/m.webp",
+    image: "/media/catalogue-studio/boxy-fit.webp",
   },
   {
     slug: "cotton-polo",
@@ -70,7 +70,7 @@ export const catalogProducts: CatalogProduct[] = [
     sizes: ["36", "38", "40", "42", "44", "46"],
     material: "88% Cotton, 12% Polyester",
     gsm: "220",
-    image: "https://www.bulkplaintshirt.com/catalog/images/cotton-polo/m.webp",
+    image: "/media/catalogue-studio/cotton-polo.webp",
   },
   {
     slug: "dropshoulder-hoodie-430gsm",
@@ -83,8 +83,7 @@ export const catalogProducts: CatalogProduct[] = [
     sizes: ["S", "M", "L", "XL", "XXL"],
     material: "88% Cotton, 12% Polyester",
     gsm: "430",
-    image:
-      "https://www.bulkplaintshirt.com/catalog/images/dropshoulder-hoodie-430gsm/m.webp",
+    image: "/media/catalogue-studio/dropshoulder-hoodie-430gsm.webp",
   },
   {
     slug: "hoodie-320gsm-black",
@@ -97,8 +96,7 @@ export const catalogProducts: CatalogProduct[] = [
     sizes: ["S", "M", "L", "XL", "XXL"],
     material: "88% Cotton, 12% Polyester",
     gsm: "320",
-    image:
-      "https://www.bulkplaintshirt.com/catalog/images/hoodie-320gsm-black/m.webp",
+    image: "/media/catalogue-studio/hoodie-320gsm-black.webp",
   },
   {
     slug: "hoodie-320gsm",
@@ -111,7 +109,7 @@ export const catalogProducts: CatalogProduct[] = [
     sizes: ["S", "M", "L", "XL", "XXL"],
     material: "88% Cotton, 12% Polyester",
     gsm: "320",
-    image: "https://www.bulkplaintshirt.com/catalog/images/hoodie-320gsm/m.webp",
+    image: "/media/catalogue-studio/hoodie-320gsm.webp",
   },
   {
     slug: "hoodie-430gsm",
@@ -124,7 +122,7 @@ export const catalogProducts: CatalogProduct[] = [
     sizes: ["S", "M", "L", "XL", "XXL"],
     material: "88% Cotton, 12% Polyester",
     gsm: "430",
-    image: "https://www.bulkplaintshirt.com/catalog/images/hoodie-430gsm/m.webp",
+    image: "/media/catalogue-studio/hoodie-430gsm.webp",
   },
   {
     slug: "kids-round-neck",
@@ -137,7 +135,7 @@ export const catalogProducts: CatalogProduct[] = [
     sizes: ["20", "22", "24", "26", "28", "30", "32", "34"],
     material: "100% Cotton",
     gsm: "180",
-    image: "https://www.bulkplaintshirt.com/catalog/images/kids-round-neck/m.webp",
+    image: "/media/catalogue-studio/kids-round-neck.webp",
   },
   {
     slug: "non-bio-round-neck",
@@ -150,7 +148,7 @@ export const catalogProducts: CatalogProduct[] = [
     sizes: ["36", "38", "40", "42", "44", "46"],
     material: "88% Cotton, 12% Polyester",
     gsm: "180",
-    image: "https://www.bulkplaintshirt.com/catalog/images/non-bio-round-neck/m.webp",
+    image: "/media/catalogue-studio/non-bio-round-neck.webp",
   },
   {
     slug: "oversize-180gsm",
@@ -163,7 +161,7 @@ export const catalogProducts: CatalogProduct[] = [
     sizes: ["S", "M", "L", "XL", "XXL"],
     material: "100% Cotton",
     gsm: "180",
-    image: "https://www.bulkplaintshirt.com/catalog/images/oversize-180gsm/m.webp",
+    image: "/media/catalogue-studio/oversize-180gsm.webp",
   },
   {
     slug: "oversize-210gsm",
@@ -176,7 +174,7 @@ export const catalogProducts: CatalogProduct[] = [
     sizes: ["S", "M", "L", "XL", "XXL"],
     material: "100% Cotton",
     gsm: "210",
-    image: "https://www.bulkplaintshirt.com/catalog/images/oversize-210gsm/m.webp",
+    image: "/media/catalogue-studio/oversize-210gsm.webp",
   },
   {
     slug: "oversize-240gsm",
@@ -204,7 +202,7 @@ export const catalogProducts: CatalogProduct[] = [
     sizes: ["XS", "S", "M", "L", "XL", "XXL"],
     material: "100% Cotton",
     gsm: "240",
-    image: "https://www.bulkplaintshirt.com/catalog/images/oversize-240gsm/m.webp",
+    image: "/media/catalogue-studio/oversize-240gsm.webp",
   },
   {
     slug: "premium-polo",
@@ -217,7 +215,7 @@ export const catalogProducts: CatalogProduct[] = [
     sizes: ["36", "38", "40", "42", "44", "46"],
     material: "100% Cotton",
     gsm: "220",
-    image: "https://www.bulkplaintshirt.com/catalog/images/premium-polo/m.webp",
+    image: "/media/catalogue-studio/premium-polo.webp",
   },
   {
     slug: "shorts",
@@ -230,7 +228,7 @@ export const catalogProducts: CatalogProduct[] = [
     sizes: ["XS", "S", "M", "L", "XL"],
     material: "100% Cotton",
     gsm: "240",
-    image: "https://www.bulkplaintshirt.com/catalog/images/shorts/m.webp",
+    image: "/media/catalogue-studio/shorts.webp",
   },
   {
     slug: "sublimation-t-shirt",
@@ -243,7 +241,7 @@ export const catalogProducts: CatalogProduct[] = [
     sizes: ["36", "38", "40", "42", "44", "46"],
     material: "88% Cotton, 12% Polyester",
     gsm: "200",
-    image: "https://www.bulkplaintshirt.com/catalog/images/sublimation-t-shirt/m.webp",
+    image: "/media/catalogue-studio/sublimation-t-shirt.webp",
   },
   {
     slug: "sweatshirt-2",
@@ -256,7 +254,7 @@ export const catalogProducts: CatalogProduct[] = [
     sizes: ["S", "M", "L", "XL", "XXL"],
     material: "88% Cotton, 12% Polyester",
     gsm: "320",
-    image: "https://www.bulkplaintshirt.com/catalog/images/sweatshirt-2/m.webp",
+    image: "/media/catalogue-studio/sweatshirt-2.webp",
   },
   {
     slug: "sweatshirt",
@@ -269,7 +267,7 @@ export const catalogProducts: CatalogProduct[] = [
     sizes: ["S", "M", "L", "XL", "XXL"],
     material: "88% Cotton, 12% Polyester",
     gsm: "320",
-    image: "https://www.bulkplaintshirt.com/catalog/images/sweatshirt/m.webp",
+    image: "/media/catalogue-studio/sweatshirt.webp",
   },
   {
     slug: "true-biowash-round-neck",
@@ -297,8 +295,7 @@ export const catalogProducts: CatalogProduct[] = [
     sizes: ["36", "38", "40", "42", "44", "46"],
     material: "100% Cotton",
     gsm: "180",
-    image:
-      "https://www.bulkplaintshirt.com/catalog/images/true-biowash-round-neck/m.webp",
+    image: "/media/catalogue-studio/true-biowash-round-neck.webp",
   },
   {
     slug: "varsity-jacket",
@@ -311,7 +308,7 @@ export const catalogProducts: CatalogProduct[] = [
     sizes: ["XS", "S", "M", "L", "XL", "XXL"],
     material: "88% Cotton, 12% Polyester",
     gsm: "320",
-    image: "https://www.bulkplaintshirt.com/catalog/images/varsity-jacket/m.webp",
+    image: "/media/catalogue-studio/varsity-jacket.webp",
   },
   {
     slug: "zip-hoodie",
@@ -324,7 +321,7 @@ export const catalogProducts: CatalogProduct[] = [
     sizes: ["S", "M", "L", "XL", "XXL"],
     material: "88% Cotton, 12% Polyester",
     gsm: "320",
-    image: "https://www.bulkplaintshirt.com/catalog/images/zip-hoodie/m.webp",
+    image: "/media/catalogue-studio/zip-hoodie.webp",
   },
 ];
 

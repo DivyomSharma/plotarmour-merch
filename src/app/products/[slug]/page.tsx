@@ -7,18 +7,9 @@ import { WorkspaceShell } from "@/components/workspace-shell";
 import { breadcrumbs, merchSiteUrl, publicMetadata } from "@/lib/public-seo";
 import { StructuredData } from "@/components/structured-data";
 import { buildWhatsAppLink } from "@/lib/contact";
-import { catalogProducts, type CatalogProduct } from "@/lib/product-catalog";
+import { catalogProducts } from "@/lib/product-catalog";
 
 export const dynamicParams = false;
-
-const productImages: Record<CatalogProduct["category"], string> = {
-  "Oversized Tees": "/products/tshirt.png",
-  "Round Neck Tees": "/products/tshirt.png",
-  "Polo T-Shirts": "/products/tshirt.png",
-  Hoodies: "/products/hoodie.png",
-  "Kids & Bottomwear": "/products/tshirt.png",
-  "Sweatshirts & Jackets": "/products/varsity.png",
-};
 
 function getProductBySlug(slug: string) {
   return catalogProducts.find((product) => product.slug === slug);
@@ -58,6 +49,7 @@ export default async function ProductDetailPage({
     sku: product.code,
     name: product.name,
     description: product.description,
+    image: new URL(product.image, merchSiteUrl).href,
     material: product.material,
     category: product.category,
   };
@@ -83,18 +75,18 @@ export default async function ProductDetailPage({
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
           <section className="overflow-hidden rounded-[30px] border fine-rule bg-surface">
-            <div className="relative aspect-[4/3] bg-surface-soft">
+            <div className="relative aspect-square bg-[#dfd9ce]">
               <Image
-                src={productImages[product.category]}
-                alt={`${product.category} illustrative garment type`}
+                src={product.image}
+                alt={`${product.name}, illustrative studio image`}
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 55vw"
-                className="object-cover"
+                className="object-contain"
               />
             </div>
             <p className="px-5 py-4 text-xs leading-5 text-text-soft md:px-7">
-              Illustrative garment type, not the exact product.
+              AI-generated studio illustration. Confirm exact colour and finish when requesting a quote.
             </p>
           </section>
 
