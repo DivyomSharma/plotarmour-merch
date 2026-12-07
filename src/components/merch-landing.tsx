@@ -103,6 +103,22 @@ const packages = [
   },
 ];
 
+const budgetExamples = [
+  { name: "Printed event tee", price: 349, detail: "Standard cotton tee with one front print." },
+  { name: "Branded pullover hoodie", price: 799, detail: "Fleece hoodie with one small chest print." },
+  { name: "Logo zip-up jacket", price: 999, detail: "Standard full-zip jacket with one small chest logo." },
+  { name: "Custom varsity jacket", price: 1199, detail: "Two-tone snap-front jacket with one standard chest logo." },
+  { name: "Branded puffer jacket", price: 1499, detail: "Standard quilted jacket with one small chest logo." },
+  { name: "Custom streetwear set", price: 1899, detail: "Matching zip jacket and cargo trousers with one jacket print. Fabric and wash to be confirmed." },
+];
+
+const budgetExampleQuantity = 50;
+const inr = new Intl.NumberFormat("en-IN", {
+  style: "currency",
+  currency: "INR",
+  maximumFractionDigits: 0,
+});
+
 const trustMarks = [
   "Design to delivery",
   "MOQ 10 pcs",
@@ -298,7 +314,7 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
               href="#proof"
               className="transition-colors hover:text-foreground"
             >
-              Proof
+              Budget examples
             </a>
             <a
               href="/order"
@@ -521,34 +537,35 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
 
         <section
           id="proof"
+          aria-labelledby="budget-examples-heading"
           className="section-shell border-b fine-rule px-4 py-16 md:px-6 md:py-24"
         >
           <div className="mx-auto max-w-7xl">
             <ScrollReveal>
-              <SectionEyebrow>Proof</SectionEyebrow>
-              <div className="mt-6 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-                <h2 className="max-w-3xl font-display text-[2.4rem] font-semibold leading-[0.98] tracking-[-0.06em] text-foreground md:text-[4rem]">
-                  Signals of trust should feel structured, not noisy.
-                </h2>
-                <p className="max-w-xl text-base leading-8 text-text-soft">
-                  Client names and photographed completed orders will appear
-                  here once approved for publication.
-                </p>
-              </div>
+              <SectionEyebrow>Budget examples</SectionEyebrow>
+              <h2 id="budget-examples-heading" className="mt-6 max-w-3xl font-display text-[2.4rem] font-semibold leading-[0.98] tracking-[-0.06em] text-foreground md:text-[4rem]">
+                What does a 50-piece order cost?
+              </h2>
+              <p className="mt-5 max-w-2xl text-base leading-8 text-text-soft">
+                Indicative prices for {budgetExampleQuantity} of one style and design, not a minimum order or a fixed quote. GST, shipping, extra print or logo placements, and individual names are not included. Ask for a quote for your fabric, sizes, artwork and delivery date.
+              </p>
             </ScrollReveal>
-
-            <div className="mt-10 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-              {[
-                "Campus programs",
-                "Onboarding kits",
-                "Event merchandise",
-                "Corporate gifting",
-              ].map((mark, index) => (
-                <ScrollReveal key={mark} delay={index * 0.04}>
-                  <div className="surface-card rounded-full px-5 py-4 text-center text-sm text-text-soft">
-                    {mark}
-                  </div>
-                </ScrollReveal>
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {budgetExamples.map(({ name, price, detail }) => (
+                <article key={name} className="surface-card flex flex-col rounded-[28px] p-6">
+                  <h3 className="font-display text-xl font-semibold text-foreground">{name}</h3>
+                  <p className="mt-3 text-2xl font-semibold text-foreground">
+                    From {inr.format(price)}
+                    <span className="ml-1 text-sm font-normal text-text-soft">/ {name === "Custom streetwear set" ? "set" : "piece"}</span>
+                  </p>
+                  <p className="mt-1 text-sm text-text-soft">{inr.format(price * budgetExampleQuantity)} for {budgetExampleQuantity}, before GST and shipping</p>
+                  <p className="mt-3 flex-1 text-sm leading-7 text-text-soft">{detail}</p>
+                  <Link className="mt-5 text-sm font-semibold text-foreground underline underline-offset-4"
+                    href={`/order?kit=${encodeURIComponent(name)}&headcount=${budgetExampleQuantity}`}
+                    aria-label={`Get a quote for ${name}`}>
+                    Get a quote
+                  </Link>
+                </article>
               ))}
             </div>
           </div>
@@ -566,8 +583,8 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
                   </h2>
                 </div>
                 <p className="max-w-xl text-base leading-8 text-text-soft">
-                  No pricing here by design. The ranges simply help you see
-                  where your requirement sits before you send an enquiry.
+                  These order bands help you choose the right scale. Use the
+                  budget examples above to estimate your apparel spend.
                 </p>
               </div>
             </ScrollReveal>
