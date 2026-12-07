@@ -27,7 +27,7 @@ export function KitImage({
           fill
           priority={priority}
           sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-          className={fit === "contain" ? "object-contain" : "object-cover"}
+          className={fit === "contain" || kit.coverImage.startsWith("/media/catalogue-studio/") ? "bg-[#dfd9ce] object-contain" : "object-cover"}
         />
       ) : (
         <div
