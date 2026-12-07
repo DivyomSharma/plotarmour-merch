@@ -1,5 +1,6 @@
 "use client";
 
+import { MerchBrand } from "@/components/merch-brand";
 import {
   motion,
   useReducedMotion,
@@ -118,14 +119,6 @@ const trustMarks = [
   "Premium packaging",
   "Pan-India dispatch",
 ];
-
-function BrandLogo() {
-  return (
-    <span className="font-logo text-[1.48rem] font-normal leading-none tracking-[-0.1em] text-foreground sm:text-[1.72rem]">
-      PLOTarmr
-    </span>
-  );
-}
 
 function SectionEyebrow({ children }: { children: ReactNode }) {
   return (
@@ -277,9 +270,7 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
 
       <header className="sticky top-0 z-40 border-b fine-rule bg-background/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 md:px-6">
-          <a href="#top" aria-label="PLOTarmr: PlotArmour Merch home">
-            <BrandLogo />
-          </a>
+          <MerchBrand />
 
           <nav className="hidden items-center gap-6 text-sm text-text-soft md:flex">
             <a
@@ -288,12 +279,12 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
             >
               Who it&apos;s for
             </a>
-            <a
-              href="#products"
+            <Link
+              href="/catalogue"
               className="transition-colors hover:text-foreground"
             >
               Catalogue
-            </a>
+            </Link>
             <a href="#kits" className="transition-colors hover:text-foreground">
               Kits
             </a>
@@ -362,7 +353,7 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
 
               <div className="mt-10 flex flex-col gap-4 sm:flex-row">
                 <MagneticButton href="/order">Get a quote</MagneticButton>
-                <MagneticButton href="#products" invert>
+                <MagneticButton href="/catalogue" invert>
                   Browse catalogue
                 </MagneticButton>
               </div>
@@ -444,6 +435,9 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
               </div>
             </ScrollReveal>
 
+            <div className="mt-8">
+              <MagneticButton href="/catalogue" invert>See all apparel, gifts and accessories</MagneticButton>
+            </div>
             <ProductShowcase />
           </div>
         </section>

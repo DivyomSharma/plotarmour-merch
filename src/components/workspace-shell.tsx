@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MerchBrand } from "@/components/merch-brand";
 import { ReactNode } from "react";
 import { getOwnerDashboardPath } from "@/lib/internal-routes";
 
@@ -20,6 +21,7 @@ export function WorkspaceShell({
       <header className="border-b fine-rule">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 md:px-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
+            <MerchBrand className="mb-6" />
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-text-soft">
               {eyebrow}
             </p>
@@ -33,12 +35,15 @@ export function WorkspaceShell({
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-3 text-sm">
+          <nav aria-label="Merch" className="flex flex-wrap gap-3 text-sm">
             <Link
-              href="/"
+              href="/catalogue"
               className="rounded-full border border-[color:var(--border-strong)] px-4 py-2 text-text-soft transition-colors hover:text-foreground"
             >
-              Merch home
+              Catalogue
+            </Link>
+            <Link href="/kits" className="rounded-full border border-[color:var(--border-strong)] px-4 py-2 text-text-soft transition-colors hover:text-foreground">
+              Kits
             </Link>
             <Link href="/guides" className="rounded-full border border-[color:var(--border-strong)] px-4 py-2 text-text-soft transition-colors hover:text-foreground">
               Buying guides
@@ -57,7 +62,7 @@ export function WorkspaceShell({
                 Internal View
               </Link>
             ) : null}
-          </div>
+          </nav>
         </div>
       </header>
       {children}
