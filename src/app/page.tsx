@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { MerchLanding } from "@/components/merch-landing";
 import { MERCH_EMAIL } from "@/lib/contact";
 import { OrderFaq } from "@/components/order-faq";
 
 const siteUrl = "https://merch.plotarmour.in";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const structuredData = {
   "@context": "https://schema.org",

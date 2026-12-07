@@ -5,6 +5,9 @@ import { MagneticButton } from "@/components/magnetic-button";
 import { KitImage } from "@/components/kit-image";
 import { WorkspaceShell } from "@/components/workspace-shell";
 import { getKitBySlug, kits } from "@/lib/kits";
+import { merchGuides } from "@/lib/merch-guides";
+import { breadcrumbs, publicMetadata } from "@/lib/public-seo";
+import { StructuredData } from "@/components/structured-data";
 import { buildWhatsAppLink } from "@/lib/contact";
 
 export const dynamicParams = false;
@@ -21,7 +24,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const kit = getKitBySlug(slug);
   if (!kit) return {};
-  return { title: kit.name, description: kit.summary };
+  return publicMetadata({ path: `/kits/${kit.slug}`, title: kit.name, description: kit.summary, image: kit.coverImage });
 }
 
 export default async function KitDetailPage({
@@ -32,6 +35,7 @@ export default async function KitDetailPage({
   const { slug } = await params;
   const kit = getKitBySlug(slug);
   if (!kit) notFound();
+  const guide = merchGuides.find((item) => item.kit.slug === kit.slug);
 
   return (
     <WorkspaceShell
@@ -112,6 +116,15 @@ export default async function KitDetailPage({
             </section>
           </div>
         </div>
+        {guide && (
+          <p className="mt-8 text-sm leading-7 text-text-soft">
+            Planning the order? <Link href={`/guides/${guide.slug}`} className="font-semibold text-foreground underline underline-offset-4">{guide.title}</Link>
+          </p>
+        )}
+        <StructuredData nodes={[breadcrumbs([
+          { name: "Home", path: "/" }, { name: "Merchandise kits", path: "/kits" },
+          { name: kit.name, path: `/kits/${kit.slug}` },
+        ])]} />
         <Link
           href="/kits"
           className="mt-10 inline-flex text-sm font-semibold text-foreground underline decoration-[color:var(--border-strong)] underline-offset-4"

@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MagneticButton } from "@/components/magnetic-button";
 import { WorkspaceShell } from "@/components/workspace-shell";
+import { breadcrumbs, merchSiteUrl, publicMetadata } from "@/lib/public-seo";
+import { StructuredData } from "@/components/structured-data";
 import { buildWhatsAppLink } from "@/lib/contact";
 import { catalogProducts, type CatalogProduct } from "@/lib/product-catalog";
 
@@ -36,11 +38,8 @@ export async function generateMetadata({
 
   if (!product) return {};
 
-  return {
-    title: product.name,
-    description: product.description,
-    alternates: { canonical: `/products/${product.slug}` },
-  };
+  const path = `/products/${product.slug}`;
+  return publicMetadata({ path, title: product.name, description: product.description, image: `${path}/opengraph-image` });
 }
 
 export default async function ProductDetailPage({
@@ -54,8 +53,9 @@ export default async function ProductDetailPage({
   if (!product) notFound();
 
   const productJsonLd = {
-    "@context": "https://schema.org",
     "@type": "Product",
+    url: `${merchSiteUrl}/products/${product.slug}`,
+    sku: product.code,
     name: product.name,
     description: product.description,
     material: product.material,
@@ -199,12 +199,10 @@ export default async function ProductDetailPage({
           </section>
         </div>
       </main>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(productJsonLd).replace(/</g, "\\u003c"),
-        }}
-      />
+      <StructuredData nodes={[
+        productJsonLd,
+        breadcrumbs([{ name: "Home", path: "/" }, { name: product.name, path: `/products/${product.slug}` }]),
+      ]} />
     </WorkspaceShell>
   );
 }

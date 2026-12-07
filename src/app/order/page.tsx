@@ -1,7 +1,15 @@
+import type { Metadata } from "next";
 import { LeadForm } from "@/components/lead-form";
 import { OrderFaq } from "@/components/order-faq";
 import { WorkspaceShell } from "@/components/workspace-shell";
 import { orderSteps } from "@/lib/order-steps";
+
+export const metadata: Metadata = {
+  title: "Request a Bulk Merchandise Quote",
+  description: "Share your merchandise, kit, quantity and delivery details with PlotArmour Merch.",
+  alternates: { canonical: "/order" },
+  robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
+};
 
 export default async function OrderPage({
   searchParams,

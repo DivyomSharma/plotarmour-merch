@@ -38,7 +38,10 @@ export function WorkspaceShell({
               href="/"
               className="rounded-full border border-[color:var(--border-strong)] px-4 py-2 text-text-soft transition-colors hover:text-foreground"
             >
-              Landing
+              Merch home
+            </Link>
+            <Link href="/guides" className="rounded-full border border-[color:var(--border-strong)] px-4 py-2 text-text-soft transition-colors hover:text-foreground">
+              Buying guides
             </Link>
             <Link
               href="/order"

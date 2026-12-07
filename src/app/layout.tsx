@@ -54,28 +54,10 @@ export const metadata: Metadata = {
   description: defaultDescription,
   applicationName: siteName,
   referrer: "origin-when-cross-origin",
-  keywords: [
-    "bulk merch",
-    "custom merch",
-    "corporate gifting",
-    "swag kits",
-    "college fest merch",
-    "school farewell hoodies",
-    "startup team merch",
-    "corporate swag",
-    "bulk t-shirts",
-    "custom hoodies",
-    "event merchandise",
-    "employee onboarding kits",
-    "India merch supplier",
-  ],
   authors: [{ name: siteName, url: siteUrl }],
   creator: siteName,
   publisher: siteName,
   category: "Business",
-  alternates: {
-    canonical: "/",
-  },
   robots: {
     index: true,
     follow: true,
@@ -118,7 +100,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${inter.variable} ${spaceGrotesk.variable} ${majorMono.variable} h-full scroll-smooth antialiased`}
       data-theme="dark"
       suppressHydrationWarning
