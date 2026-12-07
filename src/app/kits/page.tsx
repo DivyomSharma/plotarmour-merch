@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Metadata } from "next";
+import { publicMetadata } from "@/lib/public-seo";
 import { KitImage } from "@/components/kit-image";
 import { WorkspaceShell } from "@/components/workspace-shell";
 import { kits } from "@/lib/kits";
@@ -10,11 +10,12 @@ const customKit = {
   coverImage: "/media/kits/custom-kit.webp",
 };
 
-export const metadata: Metadata = {
-  title: "Merchandise kits",
+export const metadata = publicMetadata({
+  path: "/kits",
+  title: "Bulk Merchandise Kits for Events, Teams and Gifting",
   description:
     "Start a bulk merchandise brief from a curated employee, event, campus, or gifting kit.",
-};
+});
 
 export default function KitsPage() {
   return (

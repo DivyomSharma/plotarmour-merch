@@ -1,43 +1,21 @@
 import type { MetadataRoute } from "next";
 import { kits } from "@/lib/kits";
+import { merchGuides } from "@/lib/merch-guides";
 import { catalogProducts } from "@/lib/product-catalog";
-
-const siteUrl = "https://merch.plotarmour.in";
-// Static routes are emitted during the build; the generated sitemap reflects that build date.
-const lastModified = new Date();
+import { merchSiteUrl } from "@/lib/public-seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const url = (path: string) => new URL(path, merchSiteUrl).href;
   return [
-    {
-      url: siteUrl,
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 1,
-      images: [
-        `${siteUrl}/brand/plotarmour-logo-white.png`,
-        `${siteUrl}/products/tshirt.png`,
-        `${siteUrl}/products/hoodie.png`,
-        `${siteUrl}/products/kit.png`,
-        `${siteUrl}/products/bottle.png`,
-      ],
-    },
-    {
-      url: `${siteUrl}/kits`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    ...kits.map((kit) => ({
-      url: `${siteUrl}/kits/${kit.slug}`,
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
-    })),
-    ...catalogProducts.map((product) => ({
-      url: `${siteUrl}/products/${product.slug}`,
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: 0.7,
+    { url: url("/") },
+    { url: url("/kits") },
+    ...kits.map((kit) => ({ url: url(`/kits/${kit.slug}`), images: [url(kit.coverImage)] })),
+    ...catalogProducts.map((product) => ({ url: url(`/products/${product.slug}`) })),
+    { url: url("/guides") },
+    ...merchGuides.map((guide) => ({
+      url: url(`/guides/${guide.slug}`),
+      lastModified: guide.published,
+      images: [url(guide.image)],
     })),
   ];
 }

@@ -297,6 +297,7 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
             <a href="#kits" className="transition-colors hover:text-foreground">
               Kits
             </a>
+            <Link href="/guides" className="transition-colors hover:text-foreground">Buying guides</Link>
             <a
               href="#process"
               className="transition-colors hover:text-foreground"
@@ -581,6 +582,20 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
                   <PackageCard {...pack} />
                 </ScrollReveal>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="section-shell border-b fine-rule px-4 py-12 md:px-6 md:py-16" aria-labelledby="buying-guides-heading">
+          <div className="mx-auto max-w-7xl">
+            <SectionEyebrow>Buying guides</SectionEyebrow>
+            <h2 id="buying-guides-heading" className="mt-5 font-display text-3xl font-semibold tracking-tight text-foreground">
+              Plan your order before you ask for a quote.
+            </h2>
+            <div className="mt-5 flex flex-wrap gap-5 text-sm font-semibold text-foreground">
+              <Link href="/guides/college-fest-merch-checklist" className="underline underline-offset-4">College fest merch checklist</Link>
+              <Link href="/guides/employee-welcome-kit-checklist" className="underline underline-offset-4">Employee welcome kit checklist</Link>
+              <Link href="/guides" className="underline underline-offset-4">View all guides</Link>
             </div>
           </div>
         </section>
