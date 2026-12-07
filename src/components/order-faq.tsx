@@ -1,6 +1,6 @@
 const questions = [
   ["What is the minimum order?", "10 pieces per style. Larger programmes are reviewed for sourcing and delivery."],
-  ["What does the indicative price include?", "Prices on this site are indicative blank-garment prices excluding GST. Decoration, packaging, freight and GST are extra and itemised in your quote. Volume pricing is confirmed in your quote."],
+  ["What does my quote include?", "We quote for your selected products, quantities, artwork and delivery details. We itemise decoration, packaging, freight and GST as applicable."],
   ["Can I get a sample first?", "Yes: tick the sample box on the enquiry form. Sample pricing, and whether it can be adjusted against a bulk order, is confirmed in your quote."],
   ["How do approvals work?", "Before production we align mockups, specifications and commercial details with you. Production starts after your approval."],
   ["How long will it take?", "Turnaround depends on quantity, decoration and delivery location. We state it in your quote instead of promising a generic number."],

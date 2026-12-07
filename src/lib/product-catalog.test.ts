@@ -17,10 +17,10 @@ describe("public catalogue data", () => {
     }
   });
 
-  it("keeps the customer-facing indicative prices", () => {
+  it("keeps all 21 styles without exposing any price fields", () => {
+    expect(catalogProducts).toHaveLength(21);
     for (const product of catalogProducts) {
-      expect(product.bulkPriceMarkedUp, product.slug).toMatch(/^Rs \d[\d,]*$/);
-      expect(product.samplePriceMarkedUp, product.slug).toMatch(/^Rs \d[\d,]*$/);
+      expect(Object.keys(product).some((field) => /price|cost|margin/i.test(field)), product.slug).toBe(false);
     }
   });
 });

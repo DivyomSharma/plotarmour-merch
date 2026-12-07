@@ -103,21 +103,14 @@ const packages = [
   },
 ];
 
-const budgetExamples = [
-  { name: "Printed event tee", price: 349, detail: "Standard cotton tee with one front print." },
-  { name: "Branded pullover hoodie", price: 799, detail: "Fleece hoodie with one small chest print." },
-  { name: "Logo zip-up jacket", price: 999, detail: "Standard full-zip jacket with one small chest logo." },
-  { name: "Custom varsity jacket", price: 1199, detail: "Two-tone snap-front jacket with one standard chest logo." },
-  { name: "Branded puffer jacket", price: 1499, detail: "Standard quilted jacket with one small chest logo." },
-  { name: "Custom streetwear set", price: 1899, detail: "Matching zip jacket and cargo trousers with one jacket print. Fabric and wash to be confirmed." },
+const customApparel = [
+  { name: "Printed event tee", detail: "Standard cotton tee with one front print." },
+  { name: "Branded pullover hoodie", detail: "Fleece hoodie with one small chest print." },
+  { name: "Logo zip-up jacket", detail: "Standard full-zip jacket with one small chest logo." },
+  { name: "Custom varsity jacket", detail: "Two-tone snap-front jacket with one standard chest logo." },
+  { name: "Branded puffer jacket", detail: "Standard quilted jacket with one small chest logo." },
+  { name: "Custom streetwear set", detail: "Matching zip jacket and cargo trousers with one jacket print. Fabric and wash to be confirmed." },
 ];
-
-const budgetExampleQuantity = 50;
-const inr = new Intl.NumberFormat("en-IN", {
-  style: "currency",
-  currency: "INR",
-  maximumFractionDigits: 0,
-});
 
 const trustMarks = [
   "Design to delivery",
@@ -311,10 +304,10 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
               Process
             </a>
             <a
-              href="#proof"
+              href="#custom-apparel"
               className="transition-colors hover:text-foreground"
             >
-              Budget examples
+              Custom apparel
             </a>
             <a
               href="/order"
@@ -444,9 +437,8 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
                 </div>
                 <p className="max-w-xl text-base leading-8 text-text-soft">
                   Browse the base styles with fabric, GSM and colour options,
-                  then ask for a quote on the one that fits. Prices shown are
-                  indicative blank-garment prices; your quote confirms the
-                  final numbers.
+                  then request a quote with your quantity, branding and
+                  delivery details.
                 </p>
               </div>
             </ScrollReveal>
@@ -466,9 +458,8 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
                 Come with a budget. We build the whole package.
               </h2>
               <p className="mt-5 max-w-2xl text-base leading-8 text-text-soft">
-                Start from a curated kit or tell us your per-head budget, for
-                example ₹500 per employee or ₹1,500 per attendee. Contents are
-                indicative and quoted per order.
+                Start from a curated kit or tell us your headcount and what
+                you want included. We can tailor the contents, branding and packaging.
               </p>
             </ScrollReveal>
 
@@ -536,32 +527,27 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
         </section>
 
         <section
-          id="proof"
-          aria-labelledby="budget-examples-heading"
+          id="custom-apparel"
+          aria-labelledby="custom-apparel-heading"
           className="section-shell border-b fine-rule px-4 py-16 md:px-6 md:py-24"
         >
           <div className="mx-auto max-w-7xl">
             <ScrollReveal>
-              <SectionEyebrow>Budget examples</SectionEyebrow>
-              <h2 id="budget-examples-heading" className="mt-6 max-w-3xl font-display text-[2.4rem] font-semibold leading-[0.98] tracking-[-0.06em] text-foreground md:text-[4rem]">
-                What does a 50-piece order cost?
+              <SectionEyebrow>Made to order</SectionEyebrow>
+              <h2 id="custom-apparel-heading" className="mt-6 max-w-3xl font-display text-[2.4rem] font-semibold leading-[0.98] tracking-[-0.06em] text-foreground md:text-[4rem]">
+                Custom apparel beyond the catalogue
               </h2>
               <p className="mt-5 max-w-2xl text-base leading-8 text-text-soft">
-                Indicative prices for {budgetExampleQuantity} of one style and design, not a minimum order or a fixed quote. GST, shipping, extra print or logo placements, and individual names are not included. Ask for a quote for your fabric, sizes, artwork and delivery date.
+                Ask about branded teamwear, batchwear or a custom apparel run. Tell us the quantity, fabric, artwork and delivery date so we can confirm what we can make.
               </p>
             </ScrollReveal>
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {budgetExamples.map(({ name, price, detail }) => (
+              {customApparel.map(({ name, detail }) => (
                 <article key={name} className="surface-card flex flex-col rounded-[28px] p-6">
                   <h3 className="font-display text-xl font-semibold text-foreground">{name}</h3>
-                  <p className="mt-3 text-2xl font-semibold text-foreground">
-                    From {inr.format(price)}
-                    <span className="ml-1 text-sm font-normal text-text-soft">/ {name === "Custom streetwear set" ? "set" : "piece"}</span>
-                  </p>
-                  <p className="mt-1 text-sm text-text-soft">{inr.format(price * budgetExampleQuantity)} for {budgetExampleQuantity}, before GST and shipping</p>
                   <p className="mt-3 flex-1 text-sm leading-7 text-text-soft">{detail}</p>
                   <Link className="mt-5 text-sm font-semibold text-foreground underline underline-offset-4"
-                    href={`/order?kit=${encodeURIComponent(name)}&headcount=${budgetExampleQuantity}`}
+                    href={`/order?kit=${encodeURIComponent(name)}`}
                     aria-label={`Get a quote for ${name}`}>
                     Get a quote
                   </Link>
@@ -583,8 +569,8 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
                   </h2>
                 </div>
                 <p className="max-w-xl text-base leading-8 text-text-soft">
-                  These order bands help you choose the right scale. Use the
-                  budget examples above to estimate your apparel spend.
+                  Choose the order size that matches your brief, or share your
+                  exact quantity when you request a quote.
                 </p>
               </div>
             </ScrollReveal>

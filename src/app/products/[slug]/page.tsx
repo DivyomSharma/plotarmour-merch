@@ -3,8 +3,6 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MagneticButton } from "@/components/magnetic-button";
-import { ProductEstimator } from "@/components/product-estimator";
-import { ProductIndicativePrice } from "@/components/product-indicative-price";
 import { WorkspaceShell } from "@/components/workspace-shell";
 import { buildWhatsAppLink } from "@/lib/contact";
 import { catalogProducts, type CatalogProduct } from "@/lib/product-catalog";
@@ -174,22 +172,21 @@ export default async function ProductDetailPage({
                     {band}
                   </p>
                   <p className="mt-2 text-xs leading-5 text-text-soft">
-                    Volume pricing confirmed in your quote
+                    pieces
                   </p>
                 </li>
               ))}
             </ol>
             <p className="mt-5 text-sm text-text-soft">MOQ: 10 pieces.</p>
-            <div className="mt-6 border-t fine-rule pt-6">
-              <ProductEstimator
-                productName={product.name}
-                unitPriceLabel={product.bulkPriceMarkedUp}
-              />
-            </div>
           </section>
 
           <section className="surface-card rounded-[30px] p-5 md:p-7">
-            <ProductIndicativePrice product={product} />
+            <h2 className="font-display text-2xl font-semibold tracking-[-0.05em] text-foreground">
+              Request a quote
+            </h2>
+            <p className="mt-3 text-sm leading-6 text-text-soft">
+              Tell us the quantity, sizes, branding and when you need it.
+            </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <MagneticButton href={quoteHref}>Get a quote</MagneticButton>
               <a
