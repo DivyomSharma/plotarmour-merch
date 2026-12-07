@@ -67,7 +67,7 @@ export default async function ProductDetailPage({
     >
       <main className="mx-auto max-w-7xl px-4 py-8 md:px-6 lg:py-12">
         <Link
-          href="/#products"
+          href="/catalogue"
           className="inline-flex text-sm font-semibold text-text-soft underline decoration-[color:var(--border-strong)] underline-offset-4 transition-colors hover:text-foreground"
         >
           Back to catalogue

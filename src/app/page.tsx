@@ -15,7 +15,7 @@ const structuredData = {
       "@id": `${siteUrl}/#organization`,
       name: "PlotArmour Merch",
       url: siteUrl,
-      logo: `${siteUrl}/brand/plotarmour-logo-white.png`,
+      logo: `${siteUrl}/brand/studio-logo-mark.png`,
       email: MERCH_EMAIL,
       description:
         "Bulk merch, swag kits, and corporate gifting for colleges, schools, startups, and corporate teams across India.",

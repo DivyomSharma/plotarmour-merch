@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => new URL(path, merchSiteUrl).href;
   return [
     { url: url("/") },
+    { url: url("/catalogue"), images: [url("/media/catalogue/studio-merch-hero.webp")] },
     { url: url("/kits") },
     ...kits.map((kit) => ({ url: url(`/kits/${kit.slug}`), images: [url(kit.coverImage)] })),
     ...catalogProducts.map((product) => ({ url: url(`/products/${product.slug}`), images: [url(product.image)] })),
