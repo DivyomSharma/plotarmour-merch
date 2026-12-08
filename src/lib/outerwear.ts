@@ -74,7 +74,8 @@ export const jacketGuidePath = "/guides/choose-bulk-corporate-jackets";
 
 export const outerwearStyles = styles.map((style) => ({
   ...style,
-  image: `/media/outerwear/${style.id}.webp`,
+  image: `/media/outerwear/${style.id}-alternate.webp`,
+  secondImage: `/media/outerwear/${style.id}.webp`,
   href: `/catalogue/${style.id}`,
 }));
 
