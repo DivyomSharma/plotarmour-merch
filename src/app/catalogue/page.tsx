@@ -22,6 +22,7 @@ export default function CataloguePage() {
             <p className="mt-3 max-w-md text-sm leading-6 text-text-soft">Start with a product or ready-made kit. Send your quantity, artwork and delivery date. We’ll confirm available variants, branding methods, minimums and lead time with your quote.</p>
             <div className="mt-4 flex flex-wrap gap-x-5 text-sm font-semibold">
               <Link className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-4" href="/order">Request a custom quote</Link>
+              <Link className="inline-flex min-h-11 items-center text-foreground underline underline-offset-4" href="/bulk-corporate-jackets">Compare corporate jackets</Link>
               <Link className="inline-flex min-h-11 items-center text-foreground underline underline-offset-4" href="/kits">View kit details</Link>
             </div>
           </div>

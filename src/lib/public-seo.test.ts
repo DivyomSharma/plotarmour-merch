@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { kits } from "@/lib/kits";
+import { corporateJacketsPath, getOuterwearStyle, jacketGuidePath, outerwearStyles } from "@/lib/outerwear";
+import { generateMetadata as catalogueMetadata } from "@/app/catalogue/[slug]/page";
 import { merchGuides } from "@/lib/merch-guides";
 import { breadcrumbs, merchSiteUrl, publicMetadata } from "@/lib/public-seo";
 import sitemap from "@/app/sitemap";
@@ -17,6 +19,24 @@ describe("Merch discovery", () => {
       expect(urls).toContain(merchSiteUrl + "/guides/" + guide.slug);
       expect(kits.some((kit) => kit.slug === guide.kit.slug && kit.name === guide.kit.name)).toBe(true);
     }
+  });
+
+  it("indexes only the reference-backed outerwear catalogue items and their collection", async () => {
+    const urls = sitemap().map(({ url }) => url);
+    expect(urls).toContain(merchSiteUrl + corporateJacketsPath);
+    expect(urls).toContain(merchSiteUrl + jacketGuidePath);
+    expect(outerwearStyles).toHaveLength(7);
+    for (const style of outerwearStyles) {
+      expect(style.specs.length).toBeGreaterThanOrEqual(4);
+      expect(urls).toContain(merchSiteUrl + style.href);
+      const metadata = await catalogueMetadata({ params: Promise.resolve({ slug: style.id }) });
+      expect(metadata.alternates?.canonical).toBe(style.href);
+      expect(metadata.robots).toEqual({ index: true, follow: true });
+    }
+    expect(getOuterwearStyle("handled-tumbler")).toBeUndefined();
+    expect(urls).not.toContain(merchSiteUrl + "/catalogue/handled-tumbler");
+    expect((await catalogueMetadata({ params: Promise.resolve({ slug: "handled-tumbler" }) })).robots)
+      .toEqual({ index: false, follow: true });
   });
 
   it("uses separate canonicals and shares matching the page's URL", () => {

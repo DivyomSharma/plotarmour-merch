@@ -446,6 +446,7 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
 
             <div className="mt-8">
               <MagneticButton href="/catalogue" invert>See all apparel, gifts and accessories</MagneticButton>
+              <Link href="/bulk-corporate-jackets" className="ml-0 mt-4 inline-flex min-h-11 items-center font-semibold text-foreground underline underline-offset-4 sm:ml-5">Compare bulk corporate jackets</Link>
             </div>
             <ProductShowcase />
           </div>
