@@ -1,115 +1,90 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { GalleryImage } from "@/lib/product-gallery";
-
-const arrowClass =
-  "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[color:var(--border-strong)] bg-surface text-foreground outline-offset-2 hover:border-accent focus-visible:outline-2 focus-visible:outline-accent";
+import styles from "./product-gallery.module.css";
 
 export function ProductGallery({
   images,
   label,
   priority = false,
   embedded = false,
-  sizes = "(max-width: 1023px) 100vw, 55vw",
+  wide = false,
+  sizes = wide ? "(max-width: 640px) 68vw, 28vw" : "(max-width: 768px) 62vw, 32vw",
 }: {
   images: readonly GalleryImage[];
   label: string;
   priority?: boolean;
   embedded?: boolean;
+  wide?: boolean;
   sizes?: string;
 }) {
-  const [index, setIndex] = useState(0);
-  const touchStart = useRef<{ id: number; x: number; y: number } | null>(null);
-  const count = images.length;
-  const current = count ? index % count : 0;
-  const image = images[current];
-  if (!image) return null;
-  const interactive = count > 1;
+  const viewport = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const pauseOffset = useRef(0);
+  const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const canLoop = images.length > 1;
 
-  const move = (step: number) => {
-    setIndex((previous) => (previous % count + step + count) % count);
-  };
+  useEffect(() => {
+    const element = viewport.current;
+    if (!element || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
-  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
-    if (!interactive || event.altKey || event.metaKey || event.ctrlKey) return;
-    switch (event.key) {
-      case "ArrowLeft":
-        move(-1);
-        break;
-      case "ArrowRight":
-        move(1);
-        break;
-      case "Home":
-        setIndex(0);
-        break;
-      case "End":
-        setIndex(count - 1);
-        break;
-      default:
-        return;
+  useEffect(() => {
+    if (viewport.current) viewport.current.scrollLeft = paused ? pauseOffset.current : 0;
+  }, [paused]);
+
+  const togglePlayback = () => {
+    if (!paused && track.current) {
+      const transform = getComputedStyle(track.current).transform;
+      pauseOffset.current = transform === "none" ? 0 : Math.max(0, -new DOMMatrixReadOnly(transform).m41);
     }
-    event.preventDefault();
+    setPaused(!paused);
   };
 
-  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (!interactive || event.pointerType !== "touch" || !event.isPrimary) return;
-    touchStart.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
-    event.currentTarget.setPointerCapture(event.pointerId);
-  };
-
-  const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {
-    const start = touchStart.current;
-    if (!start || event.pointerId !== start.id) return;
-    touchStart.current = null;
-    const dx = event.clientX - start.x;
-    const dy = event.clientY - start.y;
-    if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy) * 1.3) move(dx < 0 ? 1 : -1);
-  };
-
+  if (!images.length) return null;
+  const manual = paused || !canLoop;
   return (
     <section
       aria-label={label}
-      aria-roledescription={interactive ? "carousel" : undefined}
-      onKeyDown={onKeyDown}
-      className={`min-w-0 overflow-hidden bg-surface ${embedded ? "" : "rounded-[30px] border fine-rule"}`}
+      className={`${styles.gallery} ${wide ? styles.wide : ""} ${embedded ? "" : "rounded-[30px] border fine-rule"}`}
+      data-marquee
+      data-manual={manual}
+      data-visible={visible}
     >
-      <div
-        className="relative aspect-square overflow-hidden bg-[#dfd9ce]"
-        style={interactive ? { touchAction: "pan-y pinch-zoom" } : undefined}
-        onPointerDown={onPointerDown}
-        onPointerUp={onPointerUp}
-        onPointerCancel={() => { touchStart.current = null; }}
-      >
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          preload={priority && current === 0}
-          sizes={sizes}
-          draggable={false}
-          className={`object-contain ${image.detail ? "scale-[1.8]" : ""}`}
-        />
+      <div ref={viewport} className={styles.viewport} tabIndex={canLoop ? 0 : undefined}
+        aria-label={canLoop ? "Image strip" : undefined}>
+        <div ref={track} className={styles.track}>
+          {Array.from({ length: canLoop ? 2 : 1 }, (_, copy) => (
+            <ul key={copy} className={`${styles.group} ${copy ? styles.clone : ""}`} aria-hidden={copy ? true : undefined}>
+              {images.map((frame, index) => (
+                <li key={`${frame.src}-${index}`} className={styles.tile}>
+                  <figure>
+                    <div className={styles.picture}>
+                      <Image src={frame.src} alt={copy ? "" : frame.alt} sizes={sizes} fill
+                        preload={priority && !copy && index === 0} draggable={false}
+                        className={frame.detail ? styles.detail : undefined} />
+                    </div>
+                    {frame.caption ? <figcaption className={styles.caption}>{frame.caption}</figcaption> : null}
+                  </figure>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
       </div>
-
-      {interactive ? (
-        <div className="flex items-center justify-between gap-2 border-t fine-rule px-4 py-3 sm:px-6">
-          <button type="button" className={arrowClass} onClick={() => move(-1)} aria-label="Previous image">
-            <span aria-hidden="true">&larr;</span>
-          </button>
-          <div aria-live="polite" aria-atomic="true" className="text-center text-xs tabular-nums text-text-soft">
-            {current + 1} / {count}
-            <span className="sr-only">: {image.alt}</span>
-          </div>
-          <button type="button" className={arrowClass} onClick={() => move(1)} aria-label="Next image">
-            <span aria-hidden="true">&rarr;</span>
+      {canLoop ? (
+        <div className={styles.controls}>
+          <span>{paused ? "Scroll to browse" : "Moving image strip"}</span>
+          <button type="button" onClick={togglePlayback} className={styles.control}>
+            {paused ? "Play strip" : "Pause strip"}
           </button>
         </div>
-      ) : null}
-
-      {image.caption ? (
-        <p className="px-5 py-4 text-xs leading-5 text-text-soft md:px-7">{image.caption}</p>
       ) : null}
     </section>
   );
