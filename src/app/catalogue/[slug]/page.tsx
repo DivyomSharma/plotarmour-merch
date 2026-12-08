@@ -1,7 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MagneticButton } from "@/components/magnetic-button";
+import { ProductGallery } from "@/components/product-gallery";
+import { getProductGallery } from "@/lib/product-gallery";
 import { WorkspaceShell } from "@/components/workspace-shell";
 import { catalogueEntries } from "@/lib/merch-range";
 import { publicMetadata } from "@/lib/public-seo";
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Props) {
 }
 
 const orderDetails: Record<string, string> = {
-  "T-shirts & polos": "Share the size split, preferred fit, base colour, and where the design should go.",
+  "Tops, polos & caps": "Share the size split, preferred fit, base colour, and where the design should go.",
   "Hoodies, jackets & bottoms": "Share the size split, preferred fit or warmth, base colour, and branding placement.",
   "Bags & travel": "Share what the bag should carry, any size or compartment needs, and where the logo should sit.",
   "Bottles, mugs & tumblers": "Share your preferred capacity, lid style, and any logo or individual names.",
@@ -46,12 +47,11 @@ export default async function CatalogueOptionPage({ params }: Props) {
       <main className="mx-auto max-w-6xl px-4 pb-20 pt-7 md:px-6">
         <Link href="/catalogue" className="inline-flex min-h-11 items-center text-sm font-semibold text-text-soft underline underline-offset-4">Back to full catalogue</Link>
         <div className="mt-6 grid items-start gap-6 lg:grid-cols-2">
-          <figure className="overflow-hidden rounded-3xl border fine-rule bg-surface">
-            <div className="relative aspect-square bg-[#dfd9ce]">
-              <Image src={product.image} alt={`${product.name}, studio illustration`} fill preload sizes="(max-width: 1024px) 96vw, 50vw" className="object-contain" />
-            </div>
-            <figcaption className="px-5 py-3 text-xs leading-5 text-text-soft">AI-generated studio illustration. Confirm exact finish, colour and available options with your quote.</figcaption>
-          </figure>
+          <ProductGallery
+            images={getProductGallery({ slug: product.id, name: product.name, image: product.image })}
+            label={`Images of ${product.name}`}
+            priority
+          />
           <section className="rounded-3xl border fine-rule bg-surface p-6 md:p-8">
             <h2 className="font-display text-2xl tracking-tight text-foreground">What to send for a quote</h2>
             <p className="mt-3 text-sm leading-6 text-text-soft">{orderDetails[product.group]}</p>

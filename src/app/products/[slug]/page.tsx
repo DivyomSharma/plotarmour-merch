@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -8,6 +7,8 @@ import { breadcrumbs, merchSiteUrl, publicMetadata } from "@/lib/public-seo";
 import { StructuredData } from "@/components/structured-data";
 import { buildWhatsAppLink } from "@/lib/contact";
 import { catalogProducts } from "@/lib/product-catalog";
+import { ProductGallery } from "@/components/product-gallery";
+import { getProductGallery } from "@/lib/product-gallery";
 
 export const dynamicParams = false;
 
@@ -74,21 +75,11 @@ export default async function ProductDetailPage({
         </Link>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
-          <section className="overflow-hidden rounded-[30px] border fine-rule bg-surface">
-            <div className="relative aspect-square bg-[#dfd9ce]">
-              <Image
-                src={product.image}
-                alt={`${product.name}, illustrative studio image`}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 55vw"
-                className="object-contain"
-              />
-            </div>
-            <p className="px-5 py-4 text-xs leading-5 text-text-soft md:px-7">
-              AI-generated studio illustration. Confirm exact colour and finish when requesting a quote.
-            </p>
-          </section>
+          <ProductGallery
+            images={getProductGallery(product)}
+            label={`Images of ${product.name}`}
+            priority
+          />
 
           <div className="space-y-6">
             <section className="surface-card rounded-[30px] p-5 md:p-7">

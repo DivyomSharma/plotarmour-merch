@@ -2,7 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MagneticButton } from "@/components/magnetic-button";
-import { KitImage } from "@/components/kit-image";
+import { ProductGallery } from "@/components/product-gallery";
+import { getProductGallery } from "@/lib/product-gallery";
 import { WorkspaceShell } from "@/components/workspace-shell";
 import { getKitBySlug, kits } from "@/lib/kits";
 import { merchGuides } from "@/lib/merch-guides";
@@ -50,7 +51,12 @@ export default async function KitDetailPage({
             className="overflow-hidden rounded-[30px] border fine-rule bg-surface"
             aria-label={`${kit.name} overview`}
           >
-            <KitImage kit={kit} priority />
+            <ProductGallery
+              images={getProductGallery({ slug: kit.slug, name: kit.name, image: kit.coverImage })}
+              label={`Images of ${kit.name}`}
+              priority
+              embedded
+            />
             <div className="p-5 md:p-7">
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-accent-text">
                 For {kit.audience}
