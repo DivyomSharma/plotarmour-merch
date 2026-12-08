@@ -32,7 +32,7 @@ export function WorkspaceShell({
           <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-5 px-4 py-2 sm:flex-nowrap sm:gap-x-6 md:px-6">
             <MerchBrand className="mr-auto" />
             <ThemeToggle />
-            <nav aria-label="Merch" className="flex w-full flex-wrap items-center gap-x-3 gap-y-1 text-sm sm:w-auto sm:gap-x-5">
+            <nav aria-label="Merch" className="flex w-full flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:w-auto sm:gap-x-5 sm:text-sm">
               {navigation.map(({ href, label }) => (
                 <Link key={href} href={href} className={navLink}>
                   {label}
