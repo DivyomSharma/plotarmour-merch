@@ -1,35 +1,39 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { startTransition, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 type Theme = "light" | "dark";
 
 const STORAGE_KEY = "plotarmour-theme";
 
+const CHANGE_EVENT = "plotarmour-theme-change";
+
 function resolveTheme(): Theme {
-  const currentTheme = document.documentElement.dataset.theme;
+  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+}
 
-  if (currentTheme === "light" || currentTheme === "dark") {
-    return currentTheme;
-  }
+function subscribe(onChange: () => void) {
+  window.addEventListener(CHANGE_EVENT, onChange);
+  return () => window.removeEventListener(CHANGE_EVENT, onChange);
+}
 
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+function serverTheme(): Theme {
+  return "light";
 }
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>(() =>
-    typeof window === "undefined" ? "dark" : resolveTheme(),
-  );
+  const theme = useSyncExternalStore(subscribe, resolveTheme, serverTheme);
 
   const toggleTheme = () => {
-    const nextTheme: Theme = theme === "dark" ? "light" : "dark";
-
+    const nextTheme: Theme = resolveTheme() === "dark" ? "light" : "dark";
     document.documentElement.dataset.theme = nextTheme;
-    window.localStorage.setItem(STORAGE_KEY, nextTheme);
-    startTransition(() => setTheme(nextTheme));
+    try {
+      window.localStorage.setItem(STORAGE_KEY, nextTheme);
+    } catch {
+      // The current page still switches when storage is unavailable.
+    }
+    window.dispatchEvent(new Event(CHANGE_EVENT));
   };
 
   const isLight = theme === "light";
