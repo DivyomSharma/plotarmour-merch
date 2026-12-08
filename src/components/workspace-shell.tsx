@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MerchBrand } from "@/components/merch-brand";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { ReactNode } from "react";
 import { getOwnerDashboardPath } from "@/lib/internal-routes";
 
@@ -35,7 +36,7 @@ export function WorkspaceShell({
             </p>
           </div>
 
-          <nav aria-label="Merch" className="flex flex-wrap gap-3 text-sm">
+          <nav aria-label="Merch" className="flex flex-wrap items-center gap-3 text-sm">
             <Link
               href="/catalogue"
               className="rounded-full border border-[color:var(--border-strong)] px-4 py-2 text-text-soft transition-colors hover:text-foreground"
@@ -54,6 +55,7 @@ export function WorkspaceShell({
             >
               Get a quote
             </Link>
+            <ThemeToggle />
             {eyebrow === "Owner dashboard" ? (
               <Link
                 href={getOwnerDashboardPath()}

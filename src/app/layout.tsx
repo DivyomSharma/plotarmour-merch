@@ -25,16 +25,10 @@ const themeInitScript = `
   try {
     const storageKey = "plotarmour-theme";
     const storedTheme = window.localStorage.getItem(storageKey);
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const theme =
-      storedTheme === "light" || storedTheme === "dark"
-        ? storedTheme
-        : prefersDark
-          ? "dark"
-          : "light";
+    const theme = storedTheme === "dark" ? "dark" : "light";
     document.documentElement.dataset.theme = theme;
-  } catch (error) {
-    document.documentElement.dataset.theme = "dark";
+  } catch {
+    document.documentElement.dataset.theme = "light";
   }
 })();
 `;
@@ -96,7 +90,7 @@ export default function RootLayout({
     <html
       lang="en-IN"
       className={`${inter.variable} ${spaceGrotesk.variable} h-full scroll-smooth antialiased`}
-      data-theme="dark"
+      data-theme="light"
       suppressHydrationWarning
     >
       <head>

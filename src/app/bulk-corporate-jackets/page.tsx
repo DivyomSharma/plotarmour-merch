@@ -26,7 +26,7 @@ export default function CorporateJacketsPage() {
           {outerwearStyles.map((style) => (
             <li key={style.id} className="overflow-hidden rounded-3xl border fine-rule bg-surface">
               <Link href={style.href} className="group block">
-                <div className="relative aspect-[5/4] bg-[#e7e2d8]">
+                <div className="relative aspect-square bg-[#e7e2d8]">
                   <Image src={style.image} alt={`${style.name}, studio illustration`} fill sizes="(max-width: 639px) 95vw, (max-width: 1023px) 48vw, 32vw" className="object-contain" />
                 </div>
                 <div className="p-5 sm:p-6">
