@@ -14,7 +14,7 @@ export const productGalleryImages: Readonly<Record<string, readonly GalleryImage
   contextViews.map((slug) => [slug, [{
     src: `/media/catalogue-context/${slug}.webp`,
     alt: "Alternate catalogue view in a sample-room setting",
-    caption: "AI-generated catalogue view. Not a client-order photo.",
+    caption: "Alternate product illustration",
   }]]),
 );
 
@@ -22,7 +22,7 @@ export function getProductGallery(product: Pick<CatalogProduct, "slug" | "name" 
   const images: GalleryImage[] = [{
     src: product.image,
     alt: `${product.name}, illustrative studio image`,
-    caption: "AI-generated studio illustration. Confirm exact colour and finish when requesting a quote.",
+    caption: "Studio illustration",
   }];
   const seen = new Set([product.image]);
   for (const image of productGalleryImages[product.slug] ?? []) {
@@ -34,7 +34,7 @@ export function getProductGallery(product: Pick<CatalogProduct, "slug" | "name" 
     images.push({
       src: product.image,
       alt: `Detail from catalogue illustration: ${product.name}`,
-      caption: "Detail from catalogue illustration. A closer crop of the same AI-generated image.",
+      caption: "Product detail",
       detail: true,
     });
   }
