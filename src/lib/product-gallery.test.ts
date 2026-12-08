@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { catalogueEntries } from "./merch-range";
+import { outerwearStyles } from "./outerwear";
 import { getProductGallery, productGalleryImages } from "./product-gallery";
 
 describe("catalogue image gallery", () => {
@@ -26,6 +27,12 @@ describe("catalogue image gallery", () => {
     }
     const fullFrames = frames.filter((frame) => !frame.detail);
     expect(new Set(fullFrames.map(({ src }) => src)).size).toBe(fullFrames.length);
+  });
+
+  it.each(outerwearStyles)("leads with the approved mannequin view for $name", ({ id, name, image }) => {
+    const frames = getProductGallery({ slug: id, name, image });
+    expect(image).toBe(`/media/outerwear/${id}-alternate.webp`);
+    expect(frames.map(({ src }) => src)).toEqual([image, `/media/outerwear/${id}.webp`]);
   });
 
   it("maps only known products to distinct, present, described public images", () => {
