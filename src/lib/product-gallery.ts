@@ -18,9 +18,9 @@ export const productGalleryImages: Readonly<Record<string, readonly GalleryImage
       alt: "Alternate catalogue view in a sample-room setting",
       caption: "AI-generated catalogue view. Not a client-order photo.",
     }]]),
-    ...outerwearStyles.map(({ id }) => [id, [{
-      src: `/media/outerwear/${id}-alternate.webp`,
-      alt: "Three-quarter studio view of the jacket construction",
+    ...outerwearStyles.map(({ id, secondImage }) => [id, [{
+      src: secondImage,
+      alt: "Front studio view of the garment construction",
       caption: "AI-generated catalogue view. Not a client-order photo.",
     }]]),
   ],
