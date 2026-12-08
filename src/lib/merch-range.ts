@@ -1,5 +1,6 @@
 import { catalogProducts } from "@/lib/product-catalog";
 import { kits } from "@/lib/kits";
+import { outerwearStyles } from "@/lib/outerwear";
 import type { CatalogueEntry } from "@/components/catalogue-browser";
 
 export const catalogueGroups = [
@@ -109,6 +110,9 @@ export const catalogueEntries: CatalogueEntry[] = [
   ...catalogueGroups.flatMap((group) => (expandedRange[group] || []).map(([id, name, detail, search]) => ({
     id, name, group, detail, search, image: `/media/catalogue/items/${id}.webp`, href: `/catalogue/${id}`, madeToQuote: true,
   }))),
+  ...outerwearStyles.map(({ id, name, detail, search, image, href }) => ({
+    id, name, detail, search, image, href, group: "Hoodies, jackets & bottoms", madeToQuote: true,
+  })),
   ...kits.map((kit) => ({
     id: kit.slug,
     name: kit.name,
