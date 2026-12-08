@@ -452,18 +452,20 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
         </section>
 
           <section id="past-orders" aria-labelledby="past-orders-heading" className="section-shell border-b fine-rule px-4 py-16 md:px-6 md:py-24">
-            <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
-              <div>
-                <SectionEyebrow>Past orders</SectionEyebrow>
-                <h2 id="past-orders-heading" className="mt-6 font-display text-[2.4rem] font-semibold leading-[0.98] tracking-[-0.06em] text-foreground md:text-[4rem]">
-                  Real merch, made for real teams.
-                </h2>
-                <p className="mt-6 max-w-md text-base leading-8 text-text-soft">
+            <div className="mx-auto max-w-7xl">
+              <div className="mb-8 grid items-end gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+                <div>
+                  <SectionEyebrow>Past orders</SectionEyebrow>
+                  <h2 id="past-orders-heading" className="mt-5 max-w-2xl font-display text-[2.4rem] font-semibold leading-[0.98] tracking-[-0.06em] text-foreground md:text-[4rem]">
+                    Real merch, made for real teams.
+                  </h2>
+                </div>
+                <p className="max-w-md text-base leading-8 text-text-soft">
                   See how custom prints, branding and packaging came together on previous orders. These are order photos, not catalogue mockups.
                 </p>
-                <div className="mt-8"><MagneticButton href="/order">Get a quote for your order</MagneticButton></div>
               </div>
-              <ProductGallery images={pastOrderPhotos} label="Past PlotArmour Merch orders" />
+              <ProductGallery images={pastOrderPhotos} label="Past PlotArmour Merch orders" wide />
+              <div className="mt-8"><MagneticButton href="/order">Get a quote for your order</MagneticButton></div>
             </div>
           </section>
 
