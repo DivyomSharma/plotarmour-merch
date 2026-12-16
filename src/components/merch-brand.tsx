@@ -17,7 +17,8 @@ export function MerchBrand({ className = "" }: { className?: string }) {
         className="merch-brand-mark h-6 w-auto"
       />
       <span className="font-display text-[15px] font-semibold tracking-[-0.01em]">
-        PlotArmour <span className="text-text-soft">Merch</span>
+        <span style={{ fontFamily: "Arial, Helvetica, sans-serif", fontWeight: 400, fontStyle: "normal", letterSpacing: "-0.025em" }}>PLOTARMOUR</span>{" "}
+        <span className="text-text-soft">Merch</span>
       </span>
     </Link>
   );
