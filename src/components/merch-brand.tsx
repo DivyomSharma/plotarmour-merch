@@ -17,7 +17,16 @@ export function MerchBrand({ className = "" }: { className?: string }) {
         className="merch-brand-mark h-6 w-auto"
       />
       <span className="font-display text-[15px] font-semibold tracking-[-0.01em]">
-        <span style={{ fontFamily: "Arial, Helvetica, sans-serif", fontWeight: 400, fontStyle: "normal", letterSpacing: "-0.025em" }}>PLOTARMOUR</span>{" "}
+        <span className="sr-only font-normal forced-colors:not-sr-only">PLOTARMOUR</span>
+        <span
+          aria-hidden="true"
+          className="inline-block h-[11px] w-[108px] align-baseline forced-colors:hidden"
+          style={{
+            backgroundColor: "currentColor",
+            mask: 'url("/brand/plotarmour-reference-wordmark.svg") center / contain no-repeat',
+            WebkitMask: 'url("/brand/plotarmour-reference-wordmark.svg") center / contain no-repeat',
+          }}
+        />{" "}
         <span className="text-text-soft">Merch</span>
       </span>
     </Link>
