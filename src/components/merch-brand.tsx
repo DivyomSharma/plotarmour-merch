@@ -20,11 +20,11 @@ export function MerchBrand({ className = "" }: { className?: string }) {
         <span className="sr-only font-normal forced-colors:not-sr-only">PLOTARMOUR</span>
         <span
           aria-hidden="true"
-          className="inline-block h-[11px] w-[108px] align-baseline forced-colors:hidden"
+          className="inline-block h-[11px] w-[118px] align-baseline forced-colors:hidden"
           style={{
             backgroundColor: "currentColor",
-            mask: 'url("/brand/plotarmour-reference-wordmark.svg") center / contain no-repeat',
-            WebkitMask: 'url("/brand/plotarmour-reference-wordmark.svg") center / contain no-repeat',
+            mask: 'url("/brand/plotarmour-open-bold-wordmark.svg") center / contain no-repeat',
+            WebkitMask: 'url("/brand/plotarmour-open-bold-wordmark.svg") center / contain no-repeat',
           }}
         />{" "}
         <span className="text-text-soft">Merch</span>
