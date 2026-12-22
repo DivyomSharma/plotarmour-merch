@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -9,6 +10,7 @@ import { buildWhatsAppLink } from "@/lib/contact";
 import { catalogProducts } from "@/lib/product-catalog";
 import { ProductGallery } from "@/components/product-gallery";
 import { getProductGallery } from "@/lib/product-gallery";
+import { getProductionSamples } from "@/lib/production-samples";
 
 export const dynamicParams = false;
 
@@ -43,6 +45,7 @@ export default async function ProductDetailPage({
   const product = getProductBySlug(slug);
 
   if (!product) notFound();
+  const samples = getProductionSamples(product.slug);
 
   const productJsonLd = {
     "@type": "Product",
@@ -75,11 +78,40 @@ export default async function ProductDetailPage({
         </Link>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
-          <ProductGallery
-            images={getProductGallery(product)}
-            label={`Images of ${product.name}`}
-            priority
-          />
+          <div className="min-w-0 space-y-6">
+            <ProductGallery
+              images={getProductGallery(product)}
+              label={`Images of ${product.name}`}
+              priority
+            />
+            {samples.length > 0 && (
+              <section aria-labelledby="real-garment-heading" className="surface-card rounded-[30px] p-5 md:p-7">
+                <h2 id="real-garment-heading" className="font-display text-xl font-semibold text-foreground">
+                  Real garment reference
+                </h2>
+                <p className="mb-4 mt-2 text-sm leading-6 text-text-soft">
+                  Photographed samples show fit or finish. Follow Product facts for the exact specification of this listing.
+                </p>
+                <div className="grid gap-4">
+                  {samples.map((sample) => (
+                    <figure key={sample.src}>
+                      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+                        <Image
+                          src={sample.src}
+                          alt={sample.alt}
+                          fill
+                          sizes="(max-width: 1023px) 90vw, 46vw"
+                          className="object-contain"
+                          unoptimized
+                        />
+                      </div>
+                      <figcaption className="mt-2 text-sm text-text-soft">{sample.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </section>
+            )}
+          </div>
 
           <div className="space-y-6">
             <section className="surface-card rounded-[30px] p-5 md:p-7">

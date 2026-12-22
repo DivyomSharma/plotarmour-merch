@@ -19,6 +19,7 @@ import { ScrollReveal } from "@/components/scroll-reveal";
 import { orderSteps } from "@/lib/order-steps";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { kits } from "@/lib/kits";
+import { productionSamples } from "@/lib/production-samples";
 
 const pastOrderPhotos = [
   { src: "/media/img_16.jpeg", alt: "White event T-shirt with a bold black print", caption: "Printed event T-shirt" },
@@ -467,6 +468,16 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
               </div>
               <ProductGallery images={pastOrderPhotos} label="Past PlotArmour Merch orders" wide />
               <div className="mt-8"><MagneticButton href="/order">Get a quote for your order</MagneticButton></div>
+              <div className="mt-14 border-t fine-rule pt-9">
+                <SectionEyebrow>From the sample room</SectionEyebrow>
+                <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
+                  A closer look at the garments.
+                </h3>
+                <p className="mb-6 mt-3 max-w-xl text-sm leading-6 text-text-soft">
+                  Real sample photos showing fit and finishing. See each product page for the specifications of the style you want to order.
+                </p>
+                <ProductGallery images={productionSamples} label="Real garment samples" wide />
+              </div>
             </div>
           </section>
 
