@@ -476,7 +476,7 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
                 <p className="mb-6 mt-3 max-w-xl text-sm leading-6 text-text-soft">
                   Real sample photos showing fit and finishing. See each product page for the specifications of the style you want to order.
                 </p>
-                <ProductGallery images={productionSamples} label="Real garment samples" wide />
+                <ProductGallery images={productionSamples} label="Real garment samples" wide manualStart unoptimized />
               </div>
             </div>
           </section>

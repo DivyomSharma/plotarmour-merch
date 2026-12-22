@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -92,23 +91,14 @@ export default async function ProductDetailPage({
                 <p className="mb-4 mt-2 text-sm leading-6 text-text-soft">
                   Photographed samples show fit or finish. Follow Product facts for the exact specification of this listing.
                 </p>
-                <div className="grid gap-4">
-                  {samples.map((sample) => (
-                    <figure key={sample.src}>
-                      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
-                        <Image
-                          src={sample.src}
-                          alt={sample.alt}
-                          fill
-                          sizes="(max-width: 1023px) 90vw, 46vw"
-                          className="object-contain"
-                          unoptimized
-                        />
-                      </div>
-                      <figcaption className="mt-2 text-sm text-text-soft">{sample.caption}</figcaption>
-                    </figure>
-                  ))}
-                </div>
+                <ProductGallery
+                  images={samples}
+                  label={`Photographed references for ${product.name}`}
+                  embedded
+                  manualStart
+                  unoptimized
+                  sizes="(max-width: 768px) 65vw, 35vw"
+                />
               </section>
             )}
           </div>

@@ -86,3 +86,6 @@
   .tile { scroll-snap-align: start; }
   .clone, .controls { display: none; }
 }
+
+.gallery[data-full-single="true"] .tile { width: calc(100cqw - var(--strip-gap)); }
+.gallery[data-full-single="true"] .picture { aspect-ratio: 4 / 3; }

@@ -11,6 +11,8 @@ export function ProductGallery({
   priority = false,
   embedded = false,
   wide = false,
+  manualStart = false,
+  unoptimized = false,
   sizes = wide ? "(max-width: 640px) 68vw, 28vw" : "(max-width: 768px) 62vw, 32vw",
 }: {
   images: readonly GalleryImage[];
@@ -18,12 +20,14 @@ export function ProductGallery({
   priority?: boolean;
   embedded?: boolean;
   wide?: boolean;
+  manualStart?: boolean;
+  unoptimized?: boolean;
   sizes?: string;
 }) {
   const viewport = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const pauseOffset = useRef(0);
-  const [paused, setPaused] = useState(false);
+  const [paused, setPaused] = useState(manualStart);
   const [visible, setVisible] = useState(false);
   const canLoop = images.length > 1;
 
@@ -55,6 +59,7 @@ export function ProductGallery({
       className={`${styles.gallery} ${wide ? styles.wide : ""} ${embedded ? "" : "rounded-[30px] border fine-rule"}`}
       data-marquee
       data-manual={manual}
+      data-full-single={manualStart && !canLoop ? true : undefined}
       data-visible={visible}
     >
       <div ref={viewport} className={styles.viewport} tabIndex={canLoop ? 0 : undefined}
@@ -66,7 +71,7 @@ export function ProductGallery({
                 <li key={`${frame.src}-${index}`} className={styles.tile}>
                   <figure>
                     <div className={styles.picture}>
-                      <Image src={frame.src} alt={copy ? "" : frame.alt} sizes={sizes} fill
+                      <Image src={frame.src} alt={copy ? "" : frame.alt} sizes={sizes} fill unoptimized={unoptimized}
                         preload={priority && !copy && index === 0} draggable={false}
                         className={frame.detail ? styles.detail : undefined} />
                     </div>
