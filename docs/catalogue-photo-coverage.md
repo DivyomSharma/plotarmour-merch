@@ -2,7 +2,7 @@
 
 All 97 existing catalogue listings remain quote-only where applicable; no new stock, pricing, manufacturing, certification or exact-model claim. Real references are first in each covered gallery, while generated style views remain clearly distinguished as style references. A photographed example is not an exact variant guarantee. Source/rights per file are in `src/lib/catalogue-photo-references.json`; owner-supplied sample sources are private and never passed to browser client props. Existing PR #16 sample files are inherited.
 
-**90/97** pages have at least one physical photograph or component/fabric reference; 7 still need an exact photo and explicitly invite the customer to request current sample photos. This is reference coverage, not 97 exact product photographs. Six kit/component references, four materials-only references (waffle tee, waffle long sleeve, Henley and French terry shirt), and the blank-shape-only sublimation tee are identified. The remaining 79 covered listings have photos of their product family or related physical style, not necessarily the exact variant. All external photos are license-verified references and never labelled as PlotArmour orders or supplier evidence. Waffle-fabric derivative is CC BY-SA 4.0, not applied to the software. Existing verified public past-order photos are the only order-specific evidence. Do not use an unrelated photo merely to fill a gap.
+**91/97** pages have at least one physical photograph or component/fabric reference; 6 still need an exact photo and explicitly invite the customer to request current sample photos. This is reference coverage, not 97 exact product photographs. Six kit/component references, four materials-only references (waffle tee, waffle long sleeve, Henley and French terry shirt), and the blank-shape-only sublimation tee are identified. The remaining 80 covered listings have photos of their product family or related physical style, not necessarily the exact variant. All external photos are license-verified references and never labelled as PlotArmour orders or supplier evidence. Waffle-fabric derivative is CC BY-SA 4.0, not applied to the software. Existing verified public past-order photos are the only order-specific evidence. Do not use an unrelated photo merely to fill a gap.
 
 | Listing ID | Reference source | Limitation / required shot |
 |---|---|---|
@@ -14,7 +14,7 @@ All 97 existing catalogue listings remain quote-only where applicable; no new st
 | hoodie-320gsm-black | Owned sample | Physical sample may differ in GSM, composition or shade; see caption. |
 | hoodie-320gsm | Owned sample | Physical sample may differ in GSM, composition or shade; see caption. |
 | hoodie-430gsm | Owned sample | Physical sample may differ in GSM, composition or shade; see caption. |
-| kids-round-neck | Missing | Unbranded child-size crew-neck flat lay, size label only if private, front and neckline. |
+| kids-round-neck | Licensed reference | Child-size fit reference; 180 GSM, cotton and bio-wash not verified by photo. |
 | non-bio-round-neck | Licensed reference | Illustrative photo; exact specifications quote-confirmed. |
 | oversize-180gsm | Owned sample | Physical sample may differ in GSM, composition or shade; see caption. |
 | oversize-210gsm | Owned sample | Physical sample may differ in GSM, composition or shade; see caption. |
