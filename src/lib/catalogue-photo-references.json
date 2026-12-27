@@ -1,0 +1,36 @@
+{
+  "bottle-stationery-set": [
+    {
+      "src": "/media/img_22.jpeg",
+      "alt": "Boxed white branded bottle with black spiral notebook and pen",
+      "caption": "Past boxed drinkware and stationery order; this is a component and packaging example, not the final contents of your kit.",
+      "source": "Existing published PlotArmour past-order photo, public/media/img_22.jpeg",
+      "rights": "Existing approved public order reference; unchanged."
+    },
+    {
+      "src": "/media/img_3.jpeg",
+      "alt": "Open black gift box with notebook, pen, bottle and keyring",
+      "caption": "Past gift-box order showing stationery and drinkware together. Exact contents, branding and packaging are agreed with your quote.",
+      "source": "Existing published PlotArmour past-order photo, public/media/img_3.jpeg",
+      "rights": "Existing approved public order reference; unchanged."
+    }
+  ],
+  "employee-welcome": [
+    {
+      "src": "/media/img_22.jpeg",
+      "alt": "Boxed white branded bottle with black spiral notebook and pen",
+      "caption": "Past boxed drinkware and stationery order; this is a component and packaging example, not the final contents of your kit.",
+      "source": "Existing published PlotArmour past-order photo, public/media/img_22.jpeg",
+      "rights": "Existing approved public order reference; unchanged."
+    }
+  ],
+  "notebook-pen-set": [
+    {
+      "src": "/media/img_3.jpeg",
+      "alt": "Open black gift box with notebook, pen, bottle and keyring",
+      "caption": "Past gift-box order showing stationery and drinkware together. Exact contents, branding and packaging are agreed with your quote.",
+      "source": "Existing published PlotArmour past-order photo, public/media/img_3.jpeg",
+      "rights": "Existing approved public order reference; unchanged."
+    }
+  ]
+}

@@ -8,12 +8,13 @@ import {
   useTransform,
 } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { type ReactNode } from "react";
 import { buildWhatsAppLink } from "@/lib/contact";
 import { FloatingWhatsApp } from "@/components/floating-whatsapp";
 import { HeroAtmosphere } from "@/components/hero-atmosphere";
 import { MagneticButton } from "@/components/magnetic-button";
-import { ProductShowcase } from "@/components/product-showcase";
+import { catalogueEntries, catalogueGroups } from "@/lib/merch-range";
 import { ProductGallery } from "@/components/product-gallery";
 import { ScrollReveal } from "@/components/scroll-reveal";
 import { orderSteps } from "@/lib/order-steps";
@@ -23,15 +24,14 @@ import { productionSamples } from "@/lib/production-samples";
 
 const pastOrderPhotos = [
   { src: "/media/img_16.jpeg", alt: "White event T-shirt with a bold black print", caption: "Printed event T-shirt" },
-  { src: "/media/img_25.jpeg", alt: "Back of a charcoal zip hoodie with a multicolour printed design", caption: "Custom zip hoodie, back print" },
-  { src: "/media/img_24.jpeg", alt: "Front and chest branding on the charcoal zip hoodie", caption: "Custom zip hoodie, front branding" },
+  { src: "/media/img_24.jpeg", alt: "Front and chest branding on a charcoal pullover hoodie", caption: "Custom pullover hoodie, front branding" },
   { src: "/media/img_3.jpeg", alt: "Open black presentation box with a notebook and drinkware", caption: "Boxed drinkware and stationery" },
   { src: "/media/img_22.jpeg", alt: "Open presentation box with a white bottle, notebook and gold filler", caption: "Branded bottle and notebook set" },
 ] as const;
 
 const stats = [
-  { label: "Live Styles", value: "21 SKUs" },
-  { label: "MOQ", value: "10 pcs" },
+  { label: "Catalogue options", value: catalogueEntries.length + " styles" },
+  { label: "Apparel MOQ", value: "10 pcs" },
   { label: "Fabric Range", value: "180-430 GSM" },
   { label: "Quote response", value: "Within 24 hours" },
 ];
@@ -125,7 +125,7 @@ const customApparel = [
 
 const trustMarks = [
   "Design to delivery",
-  "MOQ 10 pcs",
+  "Apparel MOQ 10 pcs",
   "Premium packaging",
   "Pan-India dispatch",
 ];
@@ -343,7 +343,7 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
             PLOTARMOUR MERCH
           </motion.div>
 
-          <div className="mx-auto flex min-h-[calc(100svh-81px)] max-w-7xl items-center justify-center px-4 py-14 md:px-6 lg:py-18">
+          <div className="mx-auto flex min-h-[480px] max-w-7xl items-center justify-center px-4 py-14 md:px-6 lg:py-18">
             <ScrollReveal
               eager
               className="relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center"
@@ -351,7 +351,7 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
               <SectionEyebrow>
                 Bulk merch and gifting, handled end to end
               </SectionEyebrow>
-              <h1 className="mt-7 font-display text-[3rem] font-semibold leading-[0.92] tracking-[-0.08em] text-foreground sm:text-[4.5rem] xl:text-[5.75rem]">
+              <h1 className="mt-7 font-display text-[3rem] font-semibold leading-[0.92] tracking-[-0.08em] text-foreground sm:text-[3.85rem] xl:text-[4.75rem]">
                 Your merchandise partner, from concept to doorstep.
               </h1>
               <p className="mt-7 max-w-2xl text-base leading-8 text-text-soft md:text-lg">
@@ -382,6 +382,53 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
           </div>
         </section>
 
+        <section id="products" className="section-shell border-b fine-rule px-4 py-9 md:px-6 md:py-14">
+          <div className="mx-auto max-w-7xl">
+            <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+              <div><p className="text-xs font-semibold uppercase tracking-[0.13em] text-text-soft">Browse by category</p><h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-foreground md:text-4xl">Find the right merch.</h2></div>
+              <Link href="/catalogue" className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">Explore all {catalogueEntries.length} products ↗</Link>
+            </div>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+              {catalogueGroups.map((group) => {
+                const entry = catalogueEntries.find((item) => item.group === group && item.image);
+                return <Link key={group} href={"/catalogue?category=" + encodeURIComponent(group)} className="group overflow-hidden rounded-xl border fine-rule bg-surface">
+                  {entry?.image && <div className="relative aspect-[5/4] bg-[#e5dfd4]"><Image fill src={entry.image} alt="" sizes="(max-width: 640px) 45vw, 20vw" className="object-contain transition-transform duration-300 group-hover:scale-[1.04]" /></div>}
+                  <div className="flex items-center justify-between gap-2 p-3 text-sm font-semibold text-foreground"><span>{group}</span><span aria-hidden>↗</span></div>
+                </Link>;
+              })}
+            </div>
+            <div className="mt-6 flex flex-wrap gap-5 text-sm font-semibold"><Link href="/bulk-corporate-jackets" className="underline underline-offset-4">Compare corporate jackets</Link><Link href="/kits" className="underline underline-offset-4">Explore ready-made kits</Link></div>
+          </div>
+        </section>
+
+          <section id="past-orders" aria-labelledby="past-orders-heading" className="section-shell border-b fine-rule px-4 py-10 md:px-6 md:py-14">
+            <div className="mx-auto max-w-7xl">
+              <div className="mb-8 grid items-end gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+                <div>
+                  <SectionEyebrow>Past orders</SectionEyebrow>
+                  <h2 id="past-orders-heading" className="mt-5 max-w-2xl font-display text-[2.4rem] font-semibold leading-[0.98] tracking-[-0.06em] text-foreground md:text-[3rem]">
+                    Real merch, made for real teams.
+                  </h2>
+                </div>
+                <p className="max-w-md text-base leading-8 text-text-soft">
+                  See how custom prints, branding and packaging came together on previous orders. Photographed examples from previous orders.
+                </p>
+              </div>
+              <ProductGallery images={pastOrderPhotos} label="Past PlotArmour Merch orders" wide manualStart />
+              <div className="mt-8"><MagneticButton href="/order">Get a quote for your order</MagneticButton></div>
+              <div className="mt-8 border-t fine-rule pt-7">
+                <SectionEyebrow>From the sample room</SectionEyebrow>
+                <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
+                  A closer look at the garments.
+                </h3>
+                <p className="mb-6 mt-3 max-w-xl text-sm leading-6 text-text-soft">
+                  Real sample photos showing fit and finishing. See each product page for the specifications of the style you want to order.
+                </p>
+                <ProductGallery images={productionSamples} label="Real garment samples" wide manualStart unoptimized />
+              </div>
+            </div>
+          </section>
+
         <section className="section-shell border-b fine-rule px-4 py-10 md:px-6 md:py-14">
           <div className="mx-auto grid max-w-7xl gap-4 md:grid-cols-2 xl:grid-cols-4">
             {stats.map((stat, index) => (
@@ -405,10 +452,7 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
                   merchandise to feel well made.
                 </h2>
                 <p className="mt-5 max-w-2xl text-base leading-8 text-text-soft">
-                  This is a serious B2B merchandise surface, so the structure is
-                  designed to answer the questions a buyer actually has: fit,
-                  quality, MOQ, speed, delivery confidence, and whether the
-                  backend process feels managed.
+                  From one team uniform to a multi-location gifting programme, we help you choose the product, confirm the finish and coordinate delivery.
                 </p>
               </div>
             </ScrollReveal>
@@ -422,64 +466,6 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
             </div>
           </div>
         </section>
-
-        <section
-          id="products"
-          className="section-shell border-b fine-rule px-4 py-16 md:px-6 md:py-24"
-        >
-          <div className="mx-auto max-w-7xl">
-            <ScrollReveal>
-              <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-                <div className="max-w-3xl">
-                  <SectionEyebrow>Capabilities</SectionEyebrow>
-                  <h2 className="mt-6 font-display text-[2.4rem] font-semibold leading-[0.98] tracking-[-0.06em] text-foreground md:text-[4rem]">
-                    Real garments and real GSM bands, shortlisted before you
-                    ask for a quote.
-                  </h2>
-                </div>
-                <p className="max-w-xl text-base leading-8 text-text-soft">
-                  Browse the base styles with fabric, GSM and colour options,
-                  then request a quote with your quantity, branding and
-                  delivery details.
-                </p>
-              </div>
-            </ScrollReveal>
-
-            <div className="mt-8">
-              <MagneticButton href="/catalogue" invert>See all apparel, gifts and accessories</MagneticButton>
-              <Link href="/bulk-corporate-jackets" className="ml-0 mt-4 inline-flex min-h-11 items-center font-semibold text-foreground underline underline-offset-4 sm:ml-5">Compare bulk corporate jackets</Link>
-            </div>
-            <ProductShowcase />
-          </div>
-        </section>
-
-          <section id="past-orders" aria-labelledby="past-orders-heading" className="section-shell border-b fine-rule px-4 py-16 md:px-6 md:py-24">
-            <div className="mx-auto max-w-7xl">
-              <div className="mb-8 grid items-end gap-5 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
-                <div>
-                  <SectionEyebrow>Past orders</SectionEyebrow>
-                  <h2 id="past-orders-heading" className="mt-5 max-w-2xl font-display text-[2.4rem] font-semibold leading-[0.98] tracking-[-0.06em] text-foreground md:text-[4rem]">
-                    Real merch, made for real teams.
-                  </h2>
-                </div>
-                <p className="max-w-md text-base leading-8 text-text-soft">
-                  See how custom prints, branding and packaging came together on previous orders. These are order photos, not catalogue mockups.
-                </p>
-              </div>
-              <ProductGallery images={pastOrderPhotos} label="Past PlotArmour Merch orders" wide />
-              <div className="mt-8"><MagneticButton href="/order">Get a quote for your order</MagneticButton></div>
-              <div className="mt-14 border-t fine-rule pt-9">
-                <SectionEyebrow>From the sample room</SectionEyebrow>
-                <h3 className="mt-4 font-display text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
-                  A closer look at the garments.
-                </h3>
-                <p className="mb-6 mt-3 max-w-xl text-sm leading-6 text-text-soft">
-                  Real sample photos showing fit and finishing. See each product page for the specifications of the style you want to order.
-                </p>
-                <ProductGallery images={productionSamples} label="Real garment samples" wide manualStart unoptimized />
-              </div>
-            </div>
-          </section>
 
         <section
           id="kits"

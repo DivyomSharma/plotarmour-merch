@@ -18,12 +18,14 @@ export function WorkspaceShell({
   description,
   children,
   titleClassName,
+  compact = false,
 }: {
   eyebrow: string;
   title: string;
   description: string;
   children: ReactNode;
   titleClassName?: string;
+  compact?: boolean;
 }) {
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -53,16 +55,16 @@ export function WorkspaceShell({
           </div>
         </div>
 
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:py-10 md:px-6 lg:py-12">
+        <div className={`mx-auto max-w-7xl px-4 md:px-6 ${compact ? "py-4 sm:py-5" : "py-8 sm:py-10 lg:py-12"}`}>
           <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-text-soft">
             {eyebrow}
           </p>
           <h1
-            className={`mt-3 max-w-5xl text-balance font-display text-[clamp(2.25rem,5.5vw,4.5rem)] font-semibold ${titleClassName ?? "leading-[1.04] tracking-[-0.06em]"}`}
+            className={`mt-2 max-w-5xl text-balance font-display font-semibold ${compact ? "text-3xl sm:text-4xl tracking-tight" : `text-[clamp(2.25rem,5.5vw,4.5rem)] ${titleClassName ?? "leading-[1.04] tracking-[-0.06em]"}`}`}
           >
             {title}
           </h1>
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-text-soft md:text-base">
+          <p className={`${compact ? "mt-2" : "mt-4"} max-w-3xl text-sm leading-relaxed text-text-soft md:text-base`}>
             {description}
           </p>
         </div>

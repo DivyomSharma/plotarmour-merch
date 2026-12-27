@@ -7,6 +7,8 @@ export type GalleryImage = {
   alt: string;
   caption?: string;
   detail?: boolean;
+  photo?: boolean;
+  credit?: { name: string; url: string; license?: string; licenseUrl?: string; modified?: boolean };
 };
 
 // Add only published, visually verified assets. Keep entries in display order;
@@ -16,12 +18,12 @@ export const productGalleryImages: Readonly<Record<string, readonly GalleryImage
     ...contextViews.map((slug) => [slug, [{
       src: `/media/catalogue-context/${slug}.webp`,
       alt: "Alternate catalogue view in a sample-room setting",
-      caption: "AI-generated catalogue view. Not a client-order photo.",
+      caption: "Alternative style reference. Final finish confirmed with your quote.",
     }]]),
     ...outerwearStyles.map(({ id, secondImage }) => [id, [{
       src: secondImage,
       alt: "Front studio view of the garment construction",
-      caption: "AI-generated catalogue view. Not a client-order photo.",
+      caption: "Alternative style reference. Final finish confirmed with your quote.",
     }]]),
   ],
 );
@@ -30,7 +32,7 @@ export function getProductGallery(product: Pick<CatalogProduct, "slug" | "name" 
   const images: GalleryImage[] = [{
     src: product.image,
     alt: `${product.name}, illustrative studio image`,
-    caption: "AI-generated studio illustration. Confirm exact colour and finish when requesting a quote.",
+    caption: "Style reference. Confirm exact colour and finish when requesting a quote.",
   }];
   const seen = new Set([product.image]);
   for (const image of productGalleryImages[product.slug] ?? []) {
@@ -42,7 +44,7 @@ export function getProductGallery(product: Pick<CatalogProduct, "slug" | "name" 
     images.push({
       src: product.image,
       alt: `Detail from catalogue illustration: ${product.name}`,
-      caption: "Detail from catalogue illustration. A closer crop of the same AI-generated image.",
+      caption: "Closer crop of the same style reference.",
       detail: true,
     });
   }
