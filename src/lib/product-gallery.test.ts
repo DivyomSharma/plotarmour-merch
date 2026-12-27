@@ -16,14 +16,14 @@ describe("catalogue image gallery", () => {
     const frames = getProductGallery({ slug: product.id, name: product.name, image: product.image });
     expect(existsSync(join(process.cwd(), "public", product.image)), product.image).toBe(true);
     expect(frames[0]?.src).toBe(product.image);
-    expect(frames[0]?.caption).toMatch(/AI-generated/);
+    expect(frames[0]?.caption).toMatch(/Style reference/);
     expect(frames).toHaveLength(2);
     if (productGalleryImages[product.id]) {
       expect(frames[1]?.src).not.toBe(product.image);
-      expect(frames[1]?.caption).toMatch(/Not a client-order photo/);
+      expect(frames[1]?.caption).toMatch(/style reference/);
     } else {
       expect(frames[1]).toMatchObject({ src: product.image, detail: true });
-      expect(frames[1]?.caption).toMatch(/closer crop/);
+      expect(frames[1]?.caption).toMatch(/Closer crop/);
     }
     const fullFrames = frames.filter((frame) => !frame.detail);
     expect(new Set(fullFrames.map(({ src }) => src)).size).toBe(fullFrames.length);

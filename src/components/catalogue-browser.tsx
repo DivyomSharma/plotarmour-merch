@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { ShareLink } from "./share-link";
+import { filterCatalogue } from "@/lib/catalogue-filter";
 
 export type CatalogueEntry = {
   id: string;
@@ -15,69 +17,97 @@ export type CatalogueEntry = {
   madeToQuote?: boolean;
 };
 
-export function CatalogueBrowser({ entries, groups }: { entries: CatalogueEntry[]; groups: readonly string[] }) {
-  const [category, setCategory] = useState("");
-  const [query, setQuery] = useState("");
-  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  const visible = entries.filter((entry) => {
-    const haystack = [entry.name, entry.group, entry.detail, entry.search || ""].join(" ").toLowerCase();
-    return (!category || category === entry.group) && terms.every((term) => haystack.includes(term));
-  });
+function ProductCard({ entry }: { entry: CatalogueEntry }) {
+  const href = entry.href || "/order?kit=" + encodeURIComponent(entry.name);
+  return (
+    <li className="flex min-w-0 flex-col overflow-hidden rounded-xl border fine-rule bg-surface transition-colors hover:border-[color:var(--border-strong)]">
+      <Link href={href} className="group flex flex-1 flex-col focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent">
+        {entry.image && <div className="relative aspect-square overflow-hidden bg-[#e5e0d8]">
+          <Image fill src={entry.image} alt={entry.name + ", style reference"} sizes="(max-width: 640px) 46vw, (max-width: 1024px) 28vw, 20vw" className="object-contain transition-transform duration-300 group-hover:scale-[1.03]" />
+        </div>}
+        <div className="flex flex-1 flex-col px-3 pt-3 sm:px-4 sm:pt-4">
+          <h3 className="text-sm font-semibold leading-5 text-foreground sm:text-base sm:leading-6">{entry.name}</h3>
+          <p className="mt-1.5 line-clamp-2 text-xs leading-5 text-text-soft sm:text-sm">{entry.detail}</p>
+          <span className="mt-2 text-xs font-semibold text-accent-text">View details <span aria-hidden>↗</span></span>
+        </div>
+      </Link>
+      <div className="p-3 pt-2 sm:px-4 sm:pb-4">
+        <Link className="flex min-h-11 items-center justify-center rounded-lg border fine-rule text-center text-xs font-semibold text-foreground hover:border-accent sm:text-sm" href={"/order?kit=" + encodeURIComponent(entry.name)} aria-label={"Get a quote for " + entry.name}>Get a quote</Link>
+      </div>
+    </li>
+  );
+}
+
+export function CatalogueBrowser({ entries, groups, initialCategory = "", initialQuery = "" }: { entries: CatalogueEntry[]; groups: readonly string[]; initialCategory?: string; initialQuery?: string }) {
+  const [category, setCategory] = useState(groups.includes(initialCategory) ? initialCategory : "");
+  const [query, setQuery] = useState(initialQuery);
+  const visible = filterCatalogue(entries, category, query);
+
+  useEffect(() => {
+    function restore() {
+      const params = new URLSearchParams(window.location.search);
+      const next = params.get("category") || "";
+      setCategory(groups.includes(next) ? next : "");
+      setQuery(params.get("q") || "");
+    }
+    window.addEventListener("popstate", restore);
+    return () => window.removeEventListener("popstate", restore);
+  }, [groups]);
+
+  function update(nextCategory: string, nextQuery: string) {
+    setCategory(nextCategory);
+    setQuery(nextQuery);
+    const url = new URL(window.location.href);
+    if (nextCategory) url.searchParams.set("category", nextCategory); else url.searchParams.delete("category");
+    if (nextQuery.trim()) url.searchParams.set("q", nextQuery); else url.searchParams.delete("q");
+    window.history.replaceState(window.history.state, "", url.toString());
+  }
+
+  const count = (group: string) => group ? entries.filter((entry) => entry.group === group).length : entries.length;
+  const choices = ["", ...groups];
 
   return (
     <>
-      <div className="rounded-[24px] border fine-rule bg-surface p-4 sm:p-6">
-        <div className="grid gap-4 sm:grid-cols-[2fr_1fr]">
-          <label className="grid gap-2 text-sm font-semibold text-foreground">
-            Search products
-            <input className="min-h-12 w-full rounded-xl border fine-rule bg-background px-4 text-base placeholder:text-text-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Try varsity jacket, tumbler or tote" />
-          </label>
-          <label className="grid gap-2 text-sm font-semibold text-foreground">
-            Category
-            <select className="min-h-12 w-full rounded-xl border fine-rule bg-background px-4 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" value={category} onChange={(event) => setCategory(event.target.value)}>
-              <option value="">All categories</option>
-              {groups.map((group) => <option key={group} value={group}>{group}</option>)}
-            </select>
-          </label>
-        </div>
-        <div className="mt-4 flex items-center justify-between gap-4 text-sm">
-          <p role="status" className="text-text-soft">{visible.length} {visible.length === 1 ? "listing" : "listings"}</p>
-          {(category || query) && <button className="min-h-11 px-2 text-foreground underline underline-offset-4" type="button" onClick={() => { setCategory(""); setQuery(""); }}>Clear filters</button>}
+      <div className="flex flex-wrap items-end gap-3">
+        <label className="grid min-w-[12rem] flex-1 gap-1.5 text-sm font-semibold text-foreground">
+          Search products
+          <input className="min-h-12 w-full rounded-lg border fine-rule bg-surface px-4 text-base placeholder:text-text-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" type="search" value={query} onChange={(event) => update(category, event.target.value)} placeholder="Search T-shirts, tumblers, notebooks…" />
+        </label>
+        <ShareLink title="PlotArmour Merch catalogue" label="Share catalogue" />
+      </div>
+      <nav aria-label="Merchandise categories" className="my-4 flex gap-2 overflow-x-auto pb-2 lg:hidden">
+        {choices.map((group) => <button type="button" key={group} aria-pressed={category === group} onClick={() => update(group, query)} className={"min-h-11 shrink-0 rounded-full border px-4 text-sm font-semibold " + (category === group ? "border-accent bg-accent text-white" : "fine-rule bg-surface text-foreground")}>{group || "All products"} <span aria-hidden className="opacity-80">({count(group)})</span></button>)}
+      </nav>
+      <div className="grid min-w-0 gap-6 lg:mt-6 lg:grid-cols-[13.5rem_minmax(0,1fr)]">
+        <aside className="hidden self-start lg:sticky lg:top-4 lg:block">
+          <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.13em] text-text-soft">Categories</h2>
+          <nav aria-label="Filter by category" className="grid gap-1">
+            {choices.map((group) => <button key={group} type="button" aria-pressed={category === group} onClick={() => update(group, query)} className={"flex min-h-12 items-center justify-between gap-2 rounded-lg px-3 text-left text-sm " + (category === group ? "bg-accent font-semibold text-white" : "hover:bg-surface-soft text-foreground")}>
+              <span>{group || "All products"}</span><span aria-hidden className="text-xs opacity-80">{count(group)}</span>
+            </button>)}
+          </nav>
+          <div className="mt-5 border-t fine-rule pt-4 text-xs leading-5 text-text-soft">Personalise each product with your branding. Final variants and availability confirmed with your quote.</div>
+        </aside>
+        <div className="min-w-0" id="products">
+          <div className="mb-4 flex min-h-8 flex-wrap items-center justify-between gap-2">
+            <p role="status" className="text-sm font-medium text-text-soft">{visible.length} {visible.length === 1 ? "product" : "products"}{category ? " · " + category : ""}</p>
+            {(category || query) && <button className="min-h-10 text-sm font-semibold underline underline-offset-4" type="button" onClick={() => update("", "")}>Clear filters</button>}
+          </div>
+          {!visible.length && <div className="rounded-xl border fine-rule p-6"><h2 className="font-semibold">No matching products</h2><p className="mt-2 text-sm text-text-soft">Try another search or <Link className="font-semibold text-foreground underline" href="/order">ask about a custom item</Link>.</p></div>}
+          {(query.trim() || category) ? <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">{visible.map((entry) => <ProductCard key={entry.id} entry={entry} />)}</ul> : groups.map((group) => {
+            const products = visible.filter((entry) => entry.group === group);
+            if (!products.length) return null;
+            return <section key={group} className="mb-9" aria-label={group}>
+              <div className="mb-3 flex items-center justify-between gap-3">
+                <h2 className="font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">{group}</h2>
+                <button type="button" className="min-h-11 shrink-0 text-xs font-semibold underline underline-offset-4 sm:text-sm" onClick={() => update(group, "")}>Filter category</button>
+              </div>
+              <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">{products.map((entry) => <ProductCard key={entry.id} entry={entry} />)}</ul>
+            </section>;
+          })}
+          <p className="mt-5 text-xs leading-5 text-text-soft">Catalogue imagery shows representative styles. Final colour, artwork and construction are agreed before production.</p>
         </div>
       </div>
-
-      {!visible.length && <p className="mt-8 rounded-2xl border fine-rule p-5 text-text-soft">No matches. Try another search, or <Link className="text-foreground underline" href="/order">ask about a custom item</Link>.</p>}
-      {groups.map((group) => {
-        const products = visible.filter((entry) => entry.group === group);
-        if (!products.length) return null;
-        return (
-          <section key={group} className="mt-12" aria-label={group}>
-            <h2 className="mb-5 font-display text-3xl tracking-tight text-foreground">{group}</h2>
-            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {products.map((entry) => (
-                <li key={entry.id} className="flex min-w-0 flex-col rounded-[22px] border fine-rule bg-surface p-4 sm:p-5">
-                  <div className="flex flex-1 items-start gap-4">
-                    {entry.image && (
-                      <div className="relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-xl bg-[#dfd9ce]">
-                        <Image fill src={entry.image} alt="" sizes="72px" className="object-contain" />
-                      </div>
-                    )}
-                    <div className="min-w-0">
-                      <h3 className="font-semibold leading-6 text-foreground">{entry.name}</h3>
-                      <p className="mt-1 text-sm leading-6 text-text-soft">{entry.detail}</p>
-                    </div>
-                  </div>
-                  <div className="mt-3 flex flex-wrap items-center gap-x-5 text-sm font-semibold">
-                    <Link className="inline-flex min-h-11 items-center text-accent-text underline underline-offset-4" href={`/order?kit=${encodeURIComponent(entry.name)}`} aria-label={`Get a quote for ${entry.name}`}>Get a quote</Link>
-                    {entry.href && <Link className="inline-flex min-h-11 items-center text-text-soft underline underline-offset-4" href={entry.href} aria-label={`See details for ${entry.name}`}>Details</Link>}
-                    {entry.madeToQuote && <span className="text-xs font-normal text-text-soft">Options confirmed by quote</span>}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-        );
-      })}
     </>
   );
 }
