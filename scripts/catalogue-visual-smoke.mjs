@@ -28,9 +28,10 @@ try {
   assert(await page.getByText('External product reference',{exact:true}).count()>0,'Source labelled');
   await screenshot(page,name+'-tumbler');
   const gallery=page.getByRole('button',{name:'Next image'}).first(); await gallery.click(); await page.getByRole('button',{name:'Previous image'}).first().click();
-  const quote=page.getByRole('link',{name:'Get a quote',exact:true}).filter({hasNotText:'WhatsApp'}).last();
-  await quote.click();
-  assert(new URL(page.url()).searchParams.get('kit')==='Handled tumbler with straw');
+  const quote=page.locator('a[href="/order?kit=Handled%20tumbler%20with%20straw"]').filter({visible:true}).last();
+  assert.equal(new URL(await quote.getAttribute('href'),base).searchParams.get('kit'),'Handled tumbler with straw');
+  await Promise.all([page.waitForURL(url=>url.pathname==='/order'&&url.searchParams.get('kit')==='Handled tumbler with straw'),quote.click()]);
+  await page.getByRole('heading',{name:'Get a quote for bulk merch'}).waitFor();
   assert(await page.locator('input,textarea,select').evaluateAll(elements=>elements.some(e=>e.value==='Handled tumbler with straw')),'Quote product prefilled');
   await screenshot(page,name+'-quote');
   await go(page,'/products/acidwash-oversize');
