@@ -25,6 +25,11 @@ describe("catalogue photo provenance", () => {
     else expect(images[0]?.photo).toBeFalsy();
     expect(new Set(images.map(({ src }) => src)).size).toBe(images.length);
   });
+  it("keeps the known physical-photo coverage and enumerates honest gaps", () => {
+    expect(catalogueEntries).toHaveLength(97);
+    const gaps = catalogueEntries.filter(({ id }) => getReferencePhotos(id).length === 0).map(({ id }) => id).sort();
+    expect(gaps).toEqual(["dual-zip-hoodie","kids-round-neck","ombre-tee","raw-hem-tee","rigid-gift-box","ringer-tee","slub-tee"]);
+  });
   it("preserves the varsity sample weight distinction", () => {
     expect(getReferencePhotos("varsity-jacket").some(({ caption }) => caption?.includes("not the 320 GSM listing"))).toBe(true);
   });

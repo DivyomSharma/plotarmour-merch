@@ -343,7 +343,7 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
             PLOTARMOUR MERCH
           </motion.div>
 
-          <div className="mx-auto flex min-h-[480px] max-w-7xl items-center justify-center px-4 py-14 md:px-6 lg:py-18">
+          <div className="mx-auto flex max-w-7xl items-center justify-center px-4 py-10 md:min-h-[440px] md:px-6 lg:py-12">
             <ScrollReveal
               eager
               className="relative z-10 mx-auto flex max-w-4xl flex-col items-center text-center"
@@ -411,7 +411,7 @@ export function MerchLanding({ faq }: { faq?: ReactNode }) {
                   </h2>
                 </div>
                 <p className="max-w-md text-base leading-8 text-text-soft">
-                  See how custom prints, branding and packaging came together on previous orders. Photographed examples from previous orders.
+                  See how custom prints, branding and packaging came together on previous orders.
                 </p>
               </div>
               <ProductGallery images={pastOrderPhotos} label="Past PlotArmour Merch orders" wide manualStart />

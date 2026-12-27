@@ -79,7 +79,7 @@ export default async function CatalogueOptionPage({ params }: Props) {
             <section className="border-t fine-rule pt-5">
               <h2 className="font-display text-xl font-semibold tracking-tight text-foreground">What to send for a quote</h2>
               <p className="mt-3 text-sm leading-6 text-text-soft">{style?.ask ?? orderDetails[product.group]}</p>
-              <p className="mt-3 text-sm leading-6 text-text-soft">Add your quantity, delivery pincode and preferred date. We'll confirm options, minimum quantity, branding and delivery timing before you commit.</p>
+              <p className="mt-3 text-sm leading-6 text-text-soft">Add your quantity, delivery pincode and preferred date. We will confirm options, minimum quantity, branding and delivery timing before you commit.</p>
               {style && <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold"><Link href={corporateJacketsPath} className="underline underline-offset-4">Compare corporate jackets</Link><Link href={jacketGuidePath} className="underline underline-offset-4">Read the jacket buying guide</Link></div>}
             </section>
           </div>

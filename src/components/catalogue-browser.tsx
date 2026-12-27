@@ -100,9 +100,9 @@ export function CatalogueBrowser({ entries, groups, initialCategory = "", initia
             return <section key={group} className="mb-9" aria-label={group}>
               <div className="mb-3 flex items-center justify-between gap-3">
                 <h2 className="font-display text-xl font-semibold tracking-tight text-foreground sm:text-2xl">{group}</h2>
-                <button type="button" className="min-h-11 shrink-0 text-xs font-semibold underline underline-offset-4 sm:text-sm" onClick={() => update(group, "")}>View all {products.length}</button>
+                <button type="button" className="min-h-11 shrink-0 text-xs font-semibold underline underline-offset-4 sm:text-sm" onClick={() => update(group, "")}>Filter category</button>
               </div>
-              <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">{products.slice(0, 4).map((entry) => <ProductCard key={entry.id} entry={entry} />)}</ul>
+              <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4">{products.map((entry) => <ProductCard key={entry.id} entry={entry} />)}</ul>
             </section>;
           })}
           <p className="mt-5 text-xs leading-5 text-text-soft">Catalogue imagery shows representative styles. Final colour, artwork and construction are agreed before production.</p>
