@@ -1,6 +1,7 @@
 import { catalogProducts } from "@/lib/product-catalog";
 import { kits } from "@/lib/kits";
 import { outerwearStyles } from "@/lib/outerwear";
+import { promotionalOptions, promotionalExisting } from "@/lib/promotional-range";
 import type { CatalogueEntry } from "@/components/catalogue-browser";
 
 export const catalogueGroups = [
@@ -108,8 +109,11 @@ export const catalogueEntries: CatalogueEntry[] = [
     href: `/products/${product.slug}`,
   })),
   ...catalogueGroups.flatMap((group) => (expandedRange[group] || []).map(([id, name, detail, search]) => ({
-    id, name, group, detail, search, image: `/media/catalogue/items/${id}.webp`, href: `/catalogue/${id}`, madeToQuote: true,
+    id, name, group, detail, search: [search, promotionalExisting[id]?.search].filter(Boolean).join(" "), image: `/media/catalogue/items/${id}.webp`, href: `/catalogue/${id}`, madeToQuote: true,
   }))),
+  ...promotionalOptions.map(({ id, name, group, detail, search, image }) => ({
+    id, name, group, detail, search, image: `/media/catalogue/promotional/${image}.webp`, href: `/catalogue/${id}`, madeToQuote: true,
+  })),
   ...outerwearStyles.map(({ id, name, detail, search, image, href }) => ({
     id, name, detail, search, image, href, group: "Hoodies, jackets & bottoms", madeToQuote: true,
   })),

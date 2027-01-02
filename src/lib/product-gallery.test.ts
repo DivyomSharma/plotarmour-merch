@@ -1,13 +1,14 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { promotionalOptions } from "./promotional-range";
 import { catalogueEntries } from "./merch-range";
 import { outerwearStyles } from "./outerwear";
 import { getProductGallery, productGalleryImages } from "./product-gallery";
 
 describe("catalogue image gallery", () => {
-  it("has an individually rendered alternate view for every current listing", () => {
-    expect(Object.keys(productGalleryImages).sort()).toEqual(catalogueEntries.map(({ id }) => id).sort());
+  it("retains the individually rendered alternate views for the original catalogue", () => {
+    expect(Object.keys(productGalleryImages).sort()).toEqual(catalogueEntries.filter(({ id }) => !promotionalOptions.some((option) => option.id === id)).map(({ id }) => id).sort());
   });
 
   it.each(catalogueEntries)("starts $name with its existing product image", (product) => {

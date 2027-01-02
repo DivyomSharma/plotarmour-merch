@@ -20,6 +20,11 @@ export const productGalleryImages: Readonly<Record<string, readonly GalleryImage
       alt: "Alternate catalogue view in a sample-room setting",
       caption: "Alternative style reference. Final finish confirmed with your quote.",
     }]]),
+    ...["keychain", "luggage-tag", "pin-badge"].map((slug) => [slug, [{
+      src: `/media/catalogue/promotional/${slug}.webp`,
+      alt: "Alternative product options, illustrated",
+      caption: "Alternative style reference for formats and attachments; confirm the exact option with your quote.",
+    }]]),
     ...outerwearStyles.map(({ id, secondImage }) => [id, [{
       src: secondImage,
       alt: "Front studio view of the garment construction",

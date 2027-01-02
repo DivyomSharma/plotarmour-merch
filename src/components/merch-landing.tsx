@@ -88,7 +88,7 @@ const process = [
 
 const reasons = [
   "Design-first thinking that still respects procurement realities.",
-  "Low MOQ of 10 pieces per style for smaller internal or campus runs.",
+  "Apparel starting from 10 pieces per style; other products have quote-specific minimums.",
   "One partner across design, sourcing, production, packaging, and dispatch.",
   "Fast execution without making the final output feel rushed.",
 ];
