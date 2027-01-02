@@ -7,6 +7,7 @@ import { ProductActions, RelatedCatalogue } from "@/components/catalogue-product
 import { ShareLink } from "@/components/share-link";
 import { buildWhatsAppLink } from "@/lib/contact";
 import { WorkspaceShell } from "@/components/workspace-shell";
+import { getPromotionalDetails } from "@/lib/promotional-range";
 import { catalogueEntries } from "@/lib/merch-range";
 import { corporateJacketsPath, getOuterwearStyle, jacketGuidePath } from "@/lib/outerwear";
 import { StructuredData } from "@/components/structured-data";
@@ -47,6 +48,7 @@ export default async function CatalogueOptionPage({ params }: Props) {
   const product = range.find(({ id }) => id === slug);
   if (!product?.image) notFound();
   const style = getOuterwearStyle(slug);
+  const promo = getPromotionalDetails(slug);
 
 
   const gallery = getCatalogueGallery({ slug: product.id, name: product.name, image: product.image });
@@ -76,9 +78,16 @@ export default async function CatalogueOptionPage({ params }: Props) {
               </dl>
               <p className="mt-2 text-xs leading-5 text-text-soft">Exact fabric, GSM, size chart, colour and decoration confirmed before ordering.</p>
             </section>}
+            {promo && <section className="border-t fine-rule pt-5">
+              <h2 className="font-display text-xl font-semibold tracking-tight text-foreground">Product options</h2>
+              <dl className="mt-3 divide-y fine-rule text-sm">
+                {promo.specs.map(([label, value]) => <div key={label} className="grid gap-2 py-3 sm:grid-cols-[2fr_3fr]"><dt className="font-semibold">{label}</dt><dd className="text-text-soft">{value}</dd></div>)}
+              </dl>
+              <p className="mt-2 text-xs leading-5 text-text-soft">Specifications are options to discuss, not a stock or delivery promise. Confirm your selection and request a current sample with the quote.</p>
+            </section>}
             <section className="border-t fine-rule pt-5">
               <h2 className="font-display text-xl font-semibold tracking-tight text-foreground">What to send for a quote</h2>
-              <p className="mt-3 text-sm leading-6 text-text-soft">{style?.ask ?? orderDetails[product.group]}</p>
+              <p className="mt-3 text-sm leading-6 text-text-soft">{promo?.ask ?? style?.ask ?? orderDetails[product.group]}</p>
               <p className="mt-3 text-sm leading-6 text-text-soft">Add your quantity, delivery pincode and preferred date. We will confirm options, minimum quantity, branding and delivery timing before you commit.</p>
               {style && <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold"><Link href={corporateJacketsPath} className="underline underline-offset-4">Compare corporate jackets</Link><Link href={jacketGuidePath} className="underline underline-offset-4">Read the jacket buying guide</Link></div>}
             </section>
